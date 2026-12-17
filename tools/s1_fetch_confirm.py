@@ -40,7 +40,7 @@ MENDELEY = "https://data.mendeley.com/public-files/datasets"
 FILES = {
     "dff": [
         ("wana_csv.zip", f"{KILTS}/movement_csv-files/wana_csv.zip", None, 31702949),
-        ("upcana.csv", f"{KILTS}/upc_csv-files/upcana.csv", None, 10963),
+        ("upcana.csv", f"{KILTS}/upc_csv-files/upcana.csv", None, 32780),  # served gzip-encoded: 10,963 bytes on the wire (D2a)
         ("demo_stata.zip",
          "https://www.chicagobooth.edu/boothsitecore/docs/dff/store-demos-customer-count/demo_stata.zip",
          None, 168854),
