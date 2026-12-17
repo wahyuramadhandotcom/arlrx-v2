@@ -1,0 +1,33 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw development datasets (PharmaSales, Rossmann, M5, Favorita).
+# Not redistributed; their content is fixed by data/manifests/*.sha256, which ARE tracked.
+data/raw/
+
+# Confirmation datasets (decision D2). Never committed, never read before the
+# tag prereg-v2 exists (see src/arlrx2/guard.py). Only data/manifests/confirm_*.sha256
+# is tracked. The README inside the folder is tracked so the folder exists.
+data/confirm/*
+!data/confirm/README.md
+
+# Copies of earlier result archives used in development (rebuilt, not tracked)
+data/dev/
+
+# Large prediction arrays, run caches and quick code tests
+results/**/*.npz
+results/**/cache_*/
+results/**/jobs/
+results/_quick*/
+results/**/*_quick*
+results/**/last_failure.txt
+
+# Editors and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini
