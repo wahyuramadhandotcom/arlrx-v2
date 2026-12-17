@@ -3,7 +3,7 @@
 Working title: *AR-LRX v2: Evidence-Weighted Gating and Adaptive First Stages for Residual
 Hybrid Demand Forecasting, Confirmed on New Pharmaceutical and Retail Data.*
 
-- **Status:** Stage 2 complete (design of the components, ablation and comparators; `docs/stage2_design.md`); next, Stage 3 (development and ablation). Private until the pre-registration
+- **Status:** Stage 2 complete (`docs/stage2_design.md`). Stage 3 (development and ablation): code written and checked, official runs open (`docs/stage3_ablation.md`). Private until the pre-registration
   `prereg/PREREGISTRATION.md` is frozen at the git tag `prereg-v2` and archived.
 - **Design:** components are developed on four development datasets (PharmaSales,
   Rossmann, M5, Favorita); the frozen design is then tested once on confirmation datasets
@@ -44,13 +44,14 @@ python tools\s0_verify_manifests.py       checks data/raw against data/manifests
 
 `tools\s0_setup_and_check.bat` runs the three steps on Windows. The deep-learning comparators use a
 separate environment, `.venv-dl`, with `requirements-dl.txt` (decision D9). Stage 2 checks and pilots:
-`tools\s2_run_pilots.bat`. The development pilots read the repository of the earlier study
+`tools\s2_run_pilots.bat`. Stage 3 ablation (resumable): `tools\s3_run_ablation.bat`. The development scripts read the repository of the earlier study
 (`signal-aware-gating`) from the sibling folder or from the path in `ARLRX_EARLIER`.
 
 ## Repository structure
 
 ```
-src/arlrx2/          package code: paths, guard, panel and closures, stage1 (B), gate (A), stage2 (C), ablation registry
+src/arlrx2/          package code: paths, guard, panel and closures, stage1 (B), gate (A), stage2 (C), ablation registry;
+                     Stage 3: splits, published first stages, ablation_fit, ablation_eval, reference lines
 tools/               scripts numbered by stage (s0_* set-up and data checks, s1_* ...)
 prereg/              pre-registration (written in Stage 4, frozen at tag prereg-v2)
 docs/                decision log, data sources and licences, stage notes
@@ -60,6 +61,7 @@ data/confirm/        confirmation datasets (not tracked, locked until prereg-v2)
 results/stage0/      environment record and manifest check
 results/stage1/      download log of the confirmation data (no contents)
 results/stage2/      component checks and exploratory pilots on development data
+results/stage3/      code checks and ablation tables on development data
 ```
 
 ## Data

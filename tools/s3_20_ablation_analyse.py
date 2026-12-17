@@ -1,0 +1,178 @@
+"""Stage 3 ablation: tables, comparators and the freezing decision (D10, D12, D15).
+
+    python tools/s3_20_ablation_analyse.py            official results (Windows)
+    python tools/s3_20_ablation_analyse.py --quick    results of the smoke test
+
+Reads the jobs of tools/s3_10_ablation_run.py; only the gates are estimated here. Every cell is
+evaluated once and kept in cache_eval/ (git-ignored) until its jobs or the evaluation code change, so
+the script can be run while fitting is still going on. A decision is written only when every
+cell of the registry is present.
+
+Outputs, next to run_log.csv (all tracked in the official folder):
+    cells.csv        one row per dataset x split x configuration, against the full model
+    gates.csv        weights chosen by every gate
+    factorial.csv    main effects and interactions of A, B, C with intervals
+    comparators.csv  reference lines against the full model, on the rows both cover
+    scores.csv       dataset means, score and rules 2 and 3 for every configuration
+    freeze.json      the decision, or the reason why there is none yet
+    jobs_manifest.csv  SHA-256 of every job file
+    report.md        the same tables for reading
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from arlrx2 import ablation_eval as E                                     # noqa: E402
+from arlrx2.ablation_fit import NotApplicable, JobStore, code_hash, filled, plan, stage1_rows   # noqa: E402
+from arlrx2.reference import seasonal_naive, stored_lines                  # noqa: E402
+from arlrx2.splits import SPLITS, make_cell                               # noqa: E402
+from s3_10_ablation_run import ORDER, load_dataset, root_dir              # noqa: E402
+
+EVAL_SOURCES = ("ablation.py", "ablation_eval.py", "gate.py", "published.py", "reference.py", "splits.py", "panel.py")
+JOB_LINES = {"LightGBM, same inputs": "none__lightgbm__v2__direct", "XGBoost, same inputs": "none__xgboost__v2__direct",
+             "LightGBM, same inputs, refitted every 91 days": "none__lightgbm__v2__refit91"}
+
+
+def comparator_lines(cell, store, cache, full):
+    """Rows of comparators.csv for one cell; `full` = forecasts of the full model."""
+    te = np.flatnonzero(cell.te)
+    lines = []
+    for name, j in JOB_LINES.items():
+        if j in plan(cell.name, cell.split):
+            lines.append((name, te, store.load(cell.name, cell.split, j)["test"].mean(0, dtype=float)))
+    try:
+        lines.append(("ETS", te, filled(cell, stage1_rows(cell, "ets", cache)[1])[te]))
+    except NotApplicable:
+        pass
+    lines.append(("Seasonal naive", te, seasonal_naive(cell)))
+    lines += list(stored_lines(cell))
+    out = []
+    for name, r, f in lines:
+        m = np.isin(te, r)
+        p = np.zeros(len(te))
+        p[np.searchsorted(te, r)] = f
+        N = E.counts(cell, m)
+        wu, wb = E.draws(*N.shape)
+        Ec, Ef = E.sse_cells(cell, p, m), E.sse_cells(cell, full, m)
+        c, g = E.replicate(Ec, N, wu, wb), E.replicate(Ef, N, wu, wb)
+        s, q = E.series_rmse(Ec, N), E.series_rmse(Ef, N)
+        h = N.sum(1) > 0
+        l, dp, dg = np.log(q[h] / s[h]), g[0] - c[0], g[1] - c[1]
+        a, b = np.sqrt(Ef.sum() / N.sum()), np.sqrt(Ec.sum() / N.sum())
+        lim = lambda x: (E.pct(np.percentile(x, 2.5)), E.pct(np.percentile(x, 97.5)))  # noqa: E731
+        out.append(dict(dataset=cell.name, split=cell.split, comparator=name, rows_covered=float(m.mean()), panel_rmse=b,
+                        full_panel_rmse=a, full_vs_it_panel_pct=E.pct(np.log(a / b)), panel_lo=lim(dp)[0], panel_hi=lim(dp)[1],
+                        full_vs_it_geo_pct=E.pct(l.mean()), geo_lo=lim(dg)[0], geo_hi=lim(dg)[1],
+                        n_series=int(h.sum()), n_full_better=int((l < 0).sum())))
+    return out
+
+
+def evaluate(d, ds, sp, store, root, key):
+    f = root / "cache_eval" / f"{ds}_{sp}.pkl"
+    if f.exists():
+        o = pd.read_pickle(f)
+        if o["key"] == key:
+            return o
+    cell = make_cell(d(), sp)
+    fc, gates = E.cell_forecasts(cell, store, root / "cache_s1")
+    points, reps = E.evaluate_cell(cell, fc)
+    o = dict(key=key, points=points, reps=reps, gates=gates, comp=comparator_lines(cell, store, root / "cache_s1", fc["full"][0]),
+             info=cell.describe())
+    f.parent.mkdir(parents=True, exist_ok=True)
+    pd.to_pickle(o, f)
+    return o
+
+
+def md(df: pd.DataFrame, digits: int = 2) -> str:
+    return df.to_markdown(index=False, floatfmt=f".{digits}f")
+
+
+def report(root, cells, comp, fac, dec) -> None:
+    L = ["# Stage 3 ablation on the development data", "",
+         "Exploratory results (decisions D10, D12, D15). Negative = more accurate than the reference. Generated by "
+         "`tools/s3_20_ablation_analyse.py`; do not edit.", "", "## Freezing rule", "", f"**{dec['reason']}**", ""]
+    t = dec["table"].copy()
+    for c in [*E.DATASET_GROUPS, "score"]:
+        t[c] = (np.exp(t[c]) - 1) * 100
+    L += ["Change of the mean RMSSE against the full model in % (mean over the primary split and four origins).", "",
+          md(t.sort_values("score").reset_index()), "", "## Accuracy by dataset", ""]
+    order = list(E.configurations())
+    for metric, title in (("panel_vs_full_pct", "Panel RMSE"), ("geo_vs_full_pct", "Geometric mean of series RMSSE")):
+        p = cells.pivot_table(index="config", columns=["dataset", "split"], values=metric)
+        a = pd.DataFrame({(ds, w): (p[ds]["primary"] if w == "primary" else p[ds][[s for s in p[ds] if s != "primary"]].mean(axis=1))
+                          for ds in ORDER if ds in p for w in ("primary", "origins") if w == "origins" or "primary" in p[ds]})
+        a.columns = [f"{x} {y}" for x, y in a.columns]
+        L += [f"### {title}, % against the full model", "", md(a.reindex([c for c in order if c in a.index]).reset_index()), ""]
+    h = cells.pivot_table(index="config", columns="dataset", values="n_harmed", aggfunc="sum").reindex(columns=[o for o in ORDER if o in set(cells.dataset)])
+    L += ["### Series more than 2 % worse than their own first stage (sum over splits)", "", md(h.reindex(order).dropna(how="all").reset_index(), 0), ""]
+    L += ["## Factorial effects (% change of RMSE when the factor goes from the published to the new level)", "", md(fac), ""]
+    L += ["## Full model against the comparators", "", md(comp.drop(columns=["panel_rmse", "full_panel_rmse"])), ""]
+    (root / "report.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--dataset", nargs="*", default=list(ORDER), choices=ORDER)
+    a = ap.parse_args()
+    warnings.filterwarnings("ignore")
+    root = root_dir(a.quick)
+    store, fit_code, eval_code = JobStore(root), code_hash(), code_hash(EVAL_SOURCES)
+    cells, gates, comp, reps, man = [], [], [], {}, []
+    for ds in [x for x in ORDER if x in a.dataset]:
+        loaded = []
+
+        def load(ds=ds, loaded=loaded):                       # only when a cell must be evaluated
+            if not loaded:
+                loaded.append(load_dataset(ds, a.quick))
+            return loaded[0]
+        for sp in SPLITS:
+            metas = {j: store.meta(ds, sp, j) for j in plan(ds, sp)}
+            if any(m is None for m in metas.values()):
+                print(f"{ds} {sp}: {sum(m is None for m in metas.values())} of {len(metas)} jobs missing, skipped", flush=True)
+                continue
+            if any(m["code"] != fit_code for m in metas.values()):
+                print(f"{ds} {sp}: jobs of another code version; stopped")
+                return 1
+            sha = {j: hashlib.sha256(store.path(ds, sp, j).read_bytes()).hexdigest() for j in metas}
+            man += [dict(dataset=ds, split=sp, job=j, sha256=h, params=json.dumps(metas[j]["params"]), s1_missing_test=metas[j]["n_s1_missing_test"],
+                         runtime_min=metas[j]["runtime_min"]) for j, h in sha.items()]
+            key = hashlib.sha256((eval_code + json.dumps(sha, sort_keys=True)).encode()).hexdigest()
+            o = evaluate(load, ds, sp, store, root, key)
+            cells.append(o["points"])
+            gates += o["gates"]
+            comp += o["comp"]
+            reps[ds, sp] = o["reps"]
+            print(f"{ds} {sp}: evaluated", flush=True)
+    if not cells:
+        print("nothing to analyse yet")
+        return 1
+    cells, comp = pd.concat(cells, ignore_index=True), pd.DataFrame(comp)
+    fac, dec = E.factor_table(reps, cells), E.freeze(cells)
+    save = lambda df, n, **k: df.round(6).to_csv(root / n, index=False, lineterminator="\n", **k)  # noqa: E731
+    save(cells, "cells.csv")
+    save(pd.DataFrame(gates), "gates.csv")
+    save(fac, "factorial.csv")
+    save(comp, "comparators.csv")
+    save(dec["table"].reset_index(), "scores.csv")
+    save(pd.DataFrame(man), "jobs_manifest.csv")
+    (root / "freeze.json").write_text(json.dumps(dict(complete=dec["complete"], chosen=dec["chosen"], reason=dec["reason"],
+                                                      rule=dict(gain=E.GAIN, loss=E.LOSS, harm=E.HARM, harm_groups=E.HARM_GROUPS),
+                                                      fit_code=fit_code, eval_code=eval_code), indent=2), encoding="utf-8", newline="\n")
+    report(root, cells, comp, fac, dec)
+    print(f"decision: {dec['chosen'] or 'none yet'} ({dec['reason']})\nreport: {root / 'report.md'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
