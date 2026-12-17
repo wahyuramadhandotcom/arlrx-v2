@@ -1,0 +1,106 @@
+{
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "n_checks": 24,
+  "all_ok": true,
+  "checks": {
+    "R2u > 0 is equivalent to least-squares weight > 1/2": {
+      "ok": true,
+      "detail": ""
+    },
+    "gate equals the closed-form posterior mean when clipping does not bind": {
+      "ok": true,
+      "detail": "max abs diff 0.0050, grid step 0.01"
+    },
+    "tau2 -> infinity gives the per-series scalar gate": {
+      "ok": true,
+      "detail": ""
+    },
+    "tau2 = 0 gives one common weight": {
+      "ok": true,
+      "detail": ""
+    },
+    "shrinkage recovers true weights better than the scalar gate (simulation)": {
+      "ok": true,
+      "detail": "RMSE 0.107 vs 0.123"
+    },
+    "no residual signal: mean weight below the scalar gate": {
+      "ok": true,
+      "detail": "mean w 0.001 vs 0.042"
+    },
+    "Paule-Mandel reduces to the sample variance when s2 -> 0": {
+      "ok": true,
+      "detail": ""
+    },
+    "online gate: later outcomes do not change earlier weights": {
+      "ok": true,
+      "detail": ""
+    },
+    "online gate: first test block equals the validation gate": {
+      "ok": true,
+      "detail": ""
+    },
+    "closures detected exactly on 25 December": {
+      "ok": true,
+      "detail": ""
+    },
+    "planned closures start in the second year": {
+      "ok": true,
+      "detail": ""
+    },
+    "history skips the closed day": {
+      "ok": true,
+      "detail": ""
+    },
+    "stage one, h=1: forecasts use outcomes up to t-1 only": {
+      "ok": true,
+      "detail": ""
+    },
+    "second-stage history, h=1: no look-ahead": {
+      "ok": true,
+      "detail": ""
+    },
+    "stage one, h=7: forecasts use outcomes up to t-7 only": {
+      "ok": true,
+      "detail": ""
+    },
+    "second-stage history, h=7: no look-ahead": {
+      "ok": true,
+      "detail": ""
+    },
+    "recursion equals the direct discounted ridge solution": {
+      "ok": true,
+      "detail": "abs diff 5.3e-14"
+    },
+    "combination weights are non-negative and sum to one": {
+      "ok": true,
+      "detail": ""
+    },
+    "level shift: adaptive stage one has the lower error afterwards (simulation)": {
+      "ok": true,
+      "detail": "0.133 vs 0.163"
+    },
+    "freeze_after leaves earlier forecasts unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "mode hybrid: offset + target = y, expected columns": {
+      "ok": true,
+      "detail": ""
+    },
+    "mode aug: offset + target = y, expected columns": {
+      "ok": true,
+      "detail": ""
+    },
+    "mode feature: offset + target = y, expected columns": {
+      "ok": true,
+      "detail": ""
+    },
+    "mode direct: offset + target = y, expected columns": {
+      "ok": true,
+      "detail": ""
+    }
+  }
+}

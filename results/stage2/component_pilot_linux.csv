@@ -1,0 +1,94 @@
+dataset,model,learner,leaves,seeds,panel_rmse,vs_stage1_pct,geo_ratio_vs_stage1,n_series,n_worse_2pct,worst_ratio,minutes
+m5,S1 adaptive (component B),,,,90.3501,0.0,1.0,70,0,1.0,0.56
+m5,S1 no discounting,,,,91.2129,0.955,1.00954,70,16,1.127,0.6
+m5,S1 frozen after validation,,,,92.9482,2.876,1.02414,70,22,1.235,0.74
+m5,S1 without closure handling,,,,125.3646,38.754,1.20561,70,60,1.685,0.9
+m5,"hybrid, w=1",lightgbm,31.0,42.0,82.9033,-8.242,0.92992,70,0,1.003,1.0
+m5,"hybrid, scalar gate",lightgbm,31.0,42.0,82.9905,-8.146,0.9313,70,0,0.986,1.08
+m5,"hybrid, panel gate",lightgbm,31.0,42.0,83.1607,-7.957,0.93219,70,0,0.986,1.08
+m5,"hybrid, evidence-weighted gate",lightgbm,31.0,42.0,82.9201,-8.224,0.93046,70,0,0.988,1.08
+m5,"aug, w=1",lightgbm,31.0,42.0,82.9692,-8.169,0.92809,70,0,0.983,1.16
+m5,"aug, scalar gate",lightgbm,31.0,42.0,83.0849,-8.041,0.93,70,0,0.982,1.23
+m5,"aug, panel gate",lightgbm,31.0,42.0,83.1371,-7.983,0.92979,70,0,0.982,1.24
+m5,"aug, evidence-weighted gate",lightgbm,31.0,42.0,82.9871,-8.149,0.92873,70,0,0.983,1.24
+m5,feature,lightgbm,31.0,42.0,83.1174,-8.005,0.93116,70,0,0.993,1.32
+m5,direct,lightgbm,31.0,42.0,88.8259,-1.687,0.97084,70,7,1.241,1.41
+m5,direct_v1,lightgbm,31.0,42.0,88.7159,-1.809,0.98238,70,13,1.13,1.47
+pharma_daily,S1 adaptive (component B),,,,1.012,0.0,1.0,8,0,1.0,0.04
+pharma_daily,S1 no discounting,,,,1.0115,-0.049,0.99948,8,0,1.012,0.05
+pharma_daily,S1 frozen after validation,,,,1.0104,-0.166,0.99871,8,1,1.035,0.08
+pharma_daily,S1 without closure handling,,,,1.012,0.0,1.0,8,0,1.0,0.1
+pharma_daily,"hybrid, w=1",lightgbm,31.0,42.0,1.0644,5.174,1.05245,8,8,1.075,0.14
+pharma_daily,"hybrid, scalar gate",lightgbm,31.0,42.0,1.0173,0.521,1.00435,8,0,1.009,0.16
+pharma_daily,"hybrid, panel gate",lightgbm,31.0,42.0,1.0148,0.274,1.00263,8,0,1.006,0.16
+pharma_daily,"hybrid, evidence-weighted gate",lightgbm,31.0,42.0,1.0139,0.188,1.00171,8,0,1.005,0.16
+pharma_daily,"aug, w=1",lightgbm,31.0,42.0,1.0472,3.472,1.0384,8,7,1.069,0.19
+pharma_daily,"aug, scalar gate",lightgbm,31.0,42.0,1.0113,-0.068,0.99989,8,0,1.006,0.21
+pharma_daily,"aug, panel gate",lightgbm,31.0,42.0,1.0115,-0.049,1.00007,8,0,1.004,0.21
+pharma_daily,"aug, evidence-weighted gate",lightgbm,31.0,42.0,1.0112,-0.086,0.99957,8,0,1.003,0.21
+pharma_daily,feature,lightgbm,31.0,42.0,1.0529,4.042,1.04236,8,7,1.072,0.23
+pharma_daily,direct,lightgbm,31.0,42.0,1.0549,4.238,1.04552,8,6,1.094,0.26
+pharma_daily,direct_v1,lightgbm,31.0,42.0,1.069,5.628,1.06231,8,6,1.106,0.28
+pharma_weekly,S1 adaptive (component B),,,,1.0181,0.0,1.0,8,0,1.0,0.02
+pharma_weekly,S1 no discounting,,,,1.0064,-1.152,0.99158,8,0,1.01,0.02
+pharma_weekly,S1 frozen after validation,,,,1.0206,0.24,0.99354,8,1,1.034,0.03
+pharma_weekly,S1 without closure handling,,,,1.0181,0.0,1.0,8,0,1.0,0.03
+pharma_weekly,"hybrid, w=1",lightgbm,31.0,42.0,1.0895,7.009,1.0749,8,5,1.257,0.07
+pharma_weekly,"hybrid, scalar gate",lightgbm,31.0,42.0,1.0202,0.203,1.00329,8,2,1.043,0.08
+pharma_weekly,"hybrid, panel gate",lightgbm,31.0,42.0,1.0157,-0.232,0.99752,8,0,1.008,0.08
+pharma_weekly,"hybrid, evidence-weighted gate",lightgbm,31.0,42.0,1.0181,0.0,1.0,8,0,1.0,0.08
+pharma_weekly,"aug, w=1",lightgbm,31.0,42.0,1.0731,5.399,1.07286,8,6,1.218,0.1
+pharma_weekly,"aug, scalar gate",lightgbm,31.0,42.0,1.0162,-0.191,0.99876,8,1,1.056,0.12
+pharma_weekly,"aug, panel gate",lightgbm,31.0,42.0,1.0122,-0.585,0.99568,8,1,1.023,0.12
+pharma_weekly,"aug, evidence-weighted gate",lightgbm,31.0,42.0,1.0135,-0.45,0.99642,8,0,1.014,0.12
+pharma_weekly,feature,lightgbm,31.0,42.0,1.0881,6.877,1.08699,8,6,1.249,0.14
+pharma_weekly,direct,lightgbm,31.0,42.0,1.0837,6.44,1.06985,8,6,1.199,0.16
+pharma_weekly,direct_v1,lightgbm,31.0,42.0,1.1412,12.091,1.1505,8,6,1.599,0.17
+rossmann,S1 adaptive (component B),,,,952.3423,0.0,1.0,1115,0,1.0,1.23
+rossmann,S1 no discounting,,,,948.4153,-0.412,0.99649,1115,69,1.158,1.46
+rossmann,"hybrid, w=1",lightgbm,31.0,42.0,874.0752,-8.218,0.92024,1115,54,1.09,1.87
+rossmann,"hybrid, scalar gate",lightgbm,31.0,42.0,896.2008,-5.895,0.9431,1115,3,1.04,2.2
+rossmann,"hybrid, panel gate",lightgbm,31.0,42.0,890.5426,-6.489,0.93684,1115,1,1.024,2.2
+rossmann,"hybrid, evidence-weighted gate",lightgbm,31.0,42.0,894.5876,-6.064,0.94083,1115,1,1.022,2.2
+favorita,S1 adaptive (component B),,,,336.2135,0.0,1.0,1187,0,1.0,1.93
+favorita,"hybrid, w=1",lightgbm,31.0,42.0,325.8392,-3.086,0.9536,1187,45,1.469,1.14
+favorita,"hybrid, scalar gate",lightgbm,31.0,42.0,318.4842,-5.273,0.95522,1187,24,1.152,1.79
+favorita,"hybrid, panel gate",lightgbm,31.0,42.0,325.9532,-3.052,0.96366,1187,30,1.286,1.79
+favorita,"hybrid, evidence-weighted gate",lightgbm,31.0,42.0,318.4157,-5.294,0.9534,1187,27,1.156,1.79
+rossmann,feature,lightgbm,31.0,42.0,867.8929,-8.868,0.90539,1115,16,1.407,0.67
+rossmann,direct,lightgbm,31.0,42.0,910.7858,-4.364,0.95138,1115,161,1.464,1.07
+favorita,feature,lightgbm,31.0,42.0,358.8238,6.725,0.96092,1187,83,1.614,1.26
+favorita,direct,lightgbm,31.0,42.0,368.9324,9.732,0.99766,1187,350,2.029,2.27
+rossmann,direct,lightgbm,127.0,42.0,891.5338,-6.385,0.93338,1115,113,1.322,0.75
+rossmann,"hybrid, w=1",lightgbm,127.0,42.0,875.6069,-8.058,0.92024,1115,66,1.113,1.31
+rossmann,"hybrid, scalar gate",lightgbm,127.0,42.0,893.9839,-6.128,0.94074,1115,3,1.036,1.8
+rossmann,"hybrid, panel gate",lightgbm,127.0,42.0,889.4459,-6.604,0.93512,1115,2,1.024,1.8
+rossmann,"hybrid, evidence-weighted gate",lightgbm,127.0,42.0,892.901,-6.242,0.93827,1115,1,1.021,1.8
+m5,direct,lightgbm,127.0,42.0,85.2943,-5.596,0.95008,70,2,1.345,0.58
+m5,"hybrid, w=1",lightgbm,127.0,42.0,81.4495,-9.851,0.92431,70,0,0.997,0.75
+m5,"hybrid, scalar gate",lightgbm,127.0,42.0,81.5446,-9.746,0.92538,70,0,0.988,0.9
+m5,"hybrid, panel gate",lightgbm,127.0,42.0,82.3246,-8.883,0.92886,70,0,0.982,0.9
+m5,"hybrid, evidence-weighted gate",lightgbm,127.0,42.0,81.5198,-9.773,0.92426,70,0,0.985,0.9
+m5,direct,xgboost,6.0,42.0,87.2621,-3.418,0.96466,70,7,1.193,0.54
+m5,"hybrid, w=1",xgboost,6.0,42.0,83.0158,-8.118,0.93333,70,2,1.038,0.65
+m5,"hybrid, scalar gate",xgboost,6.0,42.0,82.973,-8.165,0.93454,70,0,1.013,0.74
+m5,"hybrid, panel gate",xgboost,6.0,42.0,83.4548,-7.632,0.93657,70,0,1.008,0.74
+m5,"hybrid, evidence-weighted gate",xgboost,6.0,42.0,82.9301,-8.213,0.93355,70,0,1.02,0.75
+favorita,direct,lightgbm,127.0,42.0,367.0547,9.173,0.98252,1187,289,1.936,1.43
+favorita,S1 without closure handling,,,,443.37,31.872,1.13735,1187,862,1.958,1.94
+favorita,S1 no discounting,,,,371.3892,10.462,1.03457,1187,415,2.52,0.6
+favorita,S1 frozen after validation,,,,343.2665,2.098,1.03127,1187,553,1.546,2.07
+rossmann,S1 frozen after validation,,,,975.6221,2.444,1.01998,1115,424,1.387,1.07
+rossmann,"aug, w=1",lightgbm,31.0,42.0,862.1081,-9.475,0.90537,1115,22,1.098,1.57
+rossmann,"aug, scalar gate",lightgbm,31.0,42.0,886.5627,-6.907,0.93407,1115,3,1.034,1.93
+rossmann,"aug, panel gate",lightgbm,31.0,42.0,884.2246,-7.153,0.92824,1115,1,1.024,1.93
+rossmann,"aug, evidence-weighted gate",lightgbm,31.0,42.0,886.4428,-6.92,0.9315,1115,1,1.022,1.93
+favorita,"aug, w=1",lightgbm,31.0,42.0,326.0935,-3.01,0.94978,1187,48,1.416,1.12
+favorita,"aug, scalar gate",lightgbm,31.0,42.0,321.1431,-4.482,0.95155,1187,35,1.194,1.89
+favorita,"aug, panel gate",lightgbm,31.0,42.0,325.6616,-3.138,0.95189,1187,44,1.378,1.89
+favorita,"aug, evidence-weighted gate",lightgbm,31.0,42.0,321.0152,-4.52,0.94961,1187,42,1.21,1.89
+favorita,"hybrid, w=1",lightgbm,127.0,42.0,325.4587,-3.199,0.95725,1187,85,1.47,1.39
+favorita,"hybrid, scalar gate",lightgbm,127.0,42.0,316.6698,-5.813,0.95286,1187,25,1.074,2.31
+favorita,"hybrid, panel gate",lightgbm,127.0,42.0,323.546,-3.768,0.96394,1187,37,1.174,2.31
+favorita,"hybrid, evidence-weighted gate",lightgbm,127.0,42.0,316.3631,-5.904,0.95057,1187,28,1.137,2.31
+m5,feature,lightgbm,127.0,42.0,81.2457,-10.077,0.92265,70,0,1.019,0.59

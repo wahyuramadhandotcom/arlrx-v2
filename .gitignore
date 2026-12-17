@@ -1,5 +1,6 @@
 # Python environment and caches
 .venv/
+.venv-dl/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

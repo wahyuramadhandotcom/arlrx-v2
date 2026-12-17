@@ -1,0 +1,16 @@
+# Deep-learning comparators only (decision D9). Installed in a separate environment,
+# .venv-dl, so that the packages of the main environment (requirements.txt), on which the
+# bit-identical tree results depend, are never changed. Python 3.10.11, Windows, CPU.
+# The PyPI wheel of torch for Windows is the CPU build.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+torch==2.14.1
+pytorch-lightning==2.6.6
+neuralforecast==3.3.0
+utilsforecast==0.2.17
+coreforecast==0.0.18
+chronos-forecasting==3.0.0
+transformers==5.20.2
+huggingface-hub==2.7.0

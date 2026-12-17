@@ -3,7 +3,7 @@
 Working title: *AR-LRX v2: Evidence-Weighted Gating and Adaptive First Stages for Residual
 Hybrid Demand Forecasting, Confirmed on New Pharmaceutical and Retail Data.*
 
-- **Status:** Stage 1 (choice of confirmation data). Private until the pre-registration
+- **Status:** Stage 2 (design of the components, ablation and comparators; `docs/stage2_design.md`). Private until the pre-registration
   `prereg/PREREGISTRATION.md` is frozen at the git tag `prereg-v2` and archived.
 - **Design:** components are developed on four development datasets (PharmaSales,
   Rossmann, M5, Favorita); the frozen design is then tested once on confirmation datasets
@@ -42,12 +42,15 @@ python tools\s0_record_environment.py     writes results/stage0/environment_<os>
 python tools\s0_verify_manifests.py       checks data/raw against data/manifests
 ```
 
-`tools\s0_setup_and_check.bat` runs the three steps on Windows.
+`tools\s0_setup_and_check.bat` runs the three steps on Windows. The deep-learning comparators use a
+separate environment, `.venv-dl`, with `requirements-dl.txt` (decision D9). Stage 2 checks and pilots:
+`tools\s2_run_pilots.bat`. The development pilots read the repository of the earlier study
+(`signal-aware-gating`) from the sibling folder or from the path in `ARLRX_EARLIER`.
 
 ## Repository structure
 
 ```
-src/arlrx2/          package code (paths, confirmation-data guard; model code from Stage 2)
+src/arlrx2/          package code: paths, guard, panel and closures, stage1 (B), gate (A), stage2 (C), ablation registry
 tools/               scripts numbered by stage (s0_* set-up and data checks, s1_* ...)
 prereg/              pre-registration (written in Stage 4, frozen at tag prereg-v2)
 docs/                decision log, data sources and licences, stage notes
@@ -56,6 +59,7 @@ data/raw/            development datasets (not tracked)
 data/confirm/        confirmation datasets (not tracked, locked until prereg-v2)
 results/stage0/      environment record and manifest check
 results/stage1/      download log of the confirmation data (no contents)
+results/stage2/      component checks and exploratory pilots on development data
 ```
 
 ## Data
