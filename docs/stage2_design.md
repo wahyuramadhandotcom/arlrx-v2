@@ -1,6 +1,6 @@
 # Stage 2: design of components A, B, C, the ablation and the comparators
 
-Date: 2026-12-17. Decisions D3 to D13. All evidence in this document comes from the
+Date: 2026-12-17. Decisions D3 to D14. All evidence in this document comes from the
 **development data** (PharmaSales, Rossmann, M5, Favorita) and is **exploratory**: one test
 split, mostly one seed, no significance test. No confirmation file was opened.
 Numbers: `results/stage2/*_windows.csv`, run on the reference machine (D13). The Linux test run
@@ -215,7 +215,7 @@ the reference computer (Intel i7-6700T, 4 cores, no GPU), installs on Python 3.1
 | **TiDE** | encoder-decoder for series with covariates, cheap on CPU | **selected, all datasets** |
 | LSTM | published reference on SPR (Perin et al., 2025) | selected, SPR only |
 | **Chronos-3-mini**, zero-shot | pretrained foundation model; reviewers will expect one | selected with conditions 6.2 |
-| TFT | covariates, but about ten times the cost of TiDE | excluded: about 9 h per dataset and split |
+| TFT | covariates, but about ten times the cost of TiDE | excluded: cost |
 | PatchTST, DLinear | no known covariates in the chosen library | excluded |
 | Chronos-3 small, base, large | better accuracy | excluded: many cores or a GPU recommended by the model card |
 
@@ -223,23 +223,32 @@ Library: neuralforecast 3.3.0 with torch 2.14.1, chronos-forecasting 3.0.0, in a
 environment `.venv-dl` (`requirements-dl.txt`), so that the main environment is not touched.
 
 ### 6.1 Cost
-Measured in a cloud container (2 cores, 105.5 GFLOPS in a matrix product), **not** on the
-reference computer (76.2 GFLOPS); the last column scales by 1.38 and assumes 27,000
-training steps per dataset and split (four configurations and five final seeds, 3,000
-steps each). `tools/s2_20_dl_runtime_pilot.py` measures the real cost.
+Measured on the reference computer (4 threads, synthetic series of the size of the real
+panels, `results/stage2/dl_runtime_windows.csv`, D14). The estimate assumes 27,000 training
+steps per dataset and split (four configurations and five final seeds, at most 3,000 steps
+each; early stopping makes it less).
 
-| Model | s per 100 steps, M5 / Favorita size | Estimate per dataset and split |
+| Model | s per 100 steps, M5 / Favorita size | Upper estimate per dataset and split |
 |---|---|---|
-| TiDE | 8.3 / 8.1 | about 50 min |
-| N-HiTS (256 units) | 8.3 / 6.5 | about 50 min |
-| LSTM | 27.2 / 26.9 | about 2.8 h |
-| TFT | 87 (M5 size) | about 9 h |
+| TiDE | 20.7 / 26.5 | 1.6 to 2.0 h |
+| N-HiTS (256 units) | 39.8 / 34.1 | 2.6 to 3.0 h |
+| LSTM | 46.3 / 49.9 | 3.5 to 3.7 h |
 
-Zero-shot model: no weights could be downloaded here. A model of the same code with random
-weights and 27.8 M parameters (Chronos-3-mini has 46 M) processed 33.5 windows/s without and
-5.8 with three covariates (context 256). All rolling windows of SPR (about 658,000) would
-take about 40 hours or more with covariates, so panels with more than 50,000 windows use a random sample of 200
-series (seed fixed in prereg-v2), and every comparison with Chronos uses that sample.
+The first estimate (50 min for TiDE and N-HiTS, 2.8 h for LSTM) was too low: it scaled a cloud
+measurement by matrix-product speed. The SPR-size value of TiDE came out negative
+(-17 s) and is **invalid**: the script subtracts two runs, and the overhead run was slowed down by
+something else. The other SPR-size values carry the same uncertainty and are not used; cost
+per step should not depend much on the number of series, since the batch size is fixed.
+TFT stays excluded: it was ten times slower than TiDE in the cloud test.
+
+Chronos-3-mini (46.4 M parameters), context 256: 16.6 windows/s without covariates and 3.0 with
+three covariates; context 512 is half as fast. With covariates: all windows of M5 1.9 h; 200
+series of Favorita 4.6 h and of SPR 6.0 h; all of Favorita 27 h. The 200-series sample of 6.2
+is therefore necessary. Context 256.
+
+**Plan:** the deep comparators do not influence the design, so in Stage 3 they run last, on the
+primary split only, after the design is frozen: about 5 h per dataset for TiDE and N-HiTS at
+most, overnight, resumable.
 
 ### 6.2 Fairness and leakage rules
 1. One-step rolling forecasts over the same test rows, inputs up to t-1, same covariates,
