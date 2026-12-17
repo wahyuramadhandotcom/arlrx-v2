@@ -1,10 +1,11 @@
 # Stage 2: design of components A, B, C, the ablation and the comparators
 
-Date: 2026-12-17. Decisions D3 to D12. All evidence in this document comes from the
+Date: 2026-12-17. Decisions D3 to D13. All evidence in this document comes from the
 **development data** (PharmaSales, Rossmann, M5, Favorita) and is **exploratory**: one test
 split, mostly one seed, no significance test. No confirmation file was opened.
-Numbers: `results/stage2/*_linux.csv`, produced on the Linux test machine; they are to be
-repeated on the reference machine with `tools\s2_run_pilots.bat` before they are quoted.
+Numbers: `results/stage2/*_windows.csv`, run on the reference machine (D13). The Linux test run
+(`*_linux.csv`) gives the same conclusions: everything without tree models is identical, tree
+models differ by at most 0.33 % in panel RMSE.
 
 ## 1. What changed against the working plan, and why
 
@@ -132,16 +133,16 @@ Pilot, one seed, panel RMSE (test block of the published split):
 | Model | M5 | Favorita | Rossmann | PharmaSales daily | PharmaSales weekly |
 |---|---|---|---|---|---|
 | adaptive stage one alone | 90.35 | 336.2 | 952.3 | 1.012 | 1.018 |
-| + correction, no gate, 31 / 127 leaves | 82.90 / 81.45 | 325.8 / 325.5 | 874.1 / 875.6 | 1.064 | 1.090 |
-| **+ correction, evidence-weighted gate (full v2)**, 31 / 127 | **82.92 / 81.52** | **318.4 / 316.4** | **894.6 / 892.9** | **1.014** | **1.018** |
-| stage one only as a feature, 31 / 127 | 83.12 / 81.25 | 358.8 / - | 867.9 / - | 1.053 | 1.088 |
+| + correction, no gate, 31 / 127 leaves | 82.90 / 81.18 | 325.8 / 325.1 | 874.1 / 875.6 | 1.064 | 1.089 |
+| **+ correction, evidence-weighted gate (full v2)**, 31 / 127 | **82.92 / 81.31** | **318.5 / 316.0** | **894.6 / 892.5** | **1.014** | **1.018** |
+| stage one only as a feature, 31 / 127 | 83.12 / 81.25 | 358.8 / 350.5 | 867.9 / 862.1 | 1.053 | 1.088 |
 | LightGBM alone, same inputs, 31 / 127 | 88.83 / 85.29 | 368.9 / 367.1 | 910.8 / 891.5 | 1.055 | 1.084 |
 
 (PharmaSales in units of each product's training standard deviation; 31 leaves only.)
 
 **What this supports, and what it does not:**
-- Against LightGBM alone with the same inputs (127 leaves): M5 -4.4 %, Favorita -13.8 %,
-  **Rossmann +0.2 %, a tie**. No claim of a general win over gradient boosting can be made yet.
+- Against LightGBM alone with the same inputs (127 leaves): M5 -4.7 %, Favorita -13.9 %,
+  **Rossmann +0.1 %, a tie**. No claim of a general win over gradient boosting can be made yet.
 - Panel RMSE is dominated by large series. By geometric mean of per-series RMSE the same
   differences are M5 -2.7 %, Favorita **-3.3 %** and Rossmann +0.5 %: the typical Favorita series gains
   far less than the panel figure suggests. Both measures are reported in every table.
@@ -157,7 +158,7 @@ Pilot, one seed, panel RMSE (test block of the published split):
 ### 4.2 Improvement round and change of the full model (D12)
 
 One bounded round before Stage 3, aimed at the tie on Rossmann (`tools/s2_13_improvement_pilot.py`,
-`results/stage2/improvement_pilot_linux.csv`). Three candidates were fixed before any was run:
+`results/stage2/improvement_pilot_windows.csv`). Three candidates were fixed before any was run:
 averages of corrections from models with different targets (E1 residual + feature, E2 E1 + direct,
 E3 residual with stage one as a feature + feature). All three beat the model of section 4 on
 average. Controls with the **same number of fitted models** were then added, because averaging two
@@ -166,18 +167,18 @@ models helps by itself. Difference from LightGBM alone averaged over three seeds
 
 | Second stage (fitted models) | M5 | Favorita | Rossmann | PharmaSales daily | PharmaSales weekly |
 |---|---|---|---|---|---|
-| residual, as in section 4 (2) | -4.6 / -2.6 | -11.5 / -2.9 | +0.4 / +0.7 | -3.8 / -4.0 | -5.2 / -6.0 |
-| **residual, stage one also as a feature, "aug" (2)** | **-5.0 / -3.0** | **-11.2 / -3.7** | **-1.2 / -0.8** | **-4.1 / -4.2** | **-5.6 / -6.3** |
-| E3, two targets (2) | -5.1 / -3.0 | -10.1 / -3.7 | -1.7 / -1.3 | -4.1 / -4.3 | -5.8 / -6.3 |
+| residual, as in section 4 (2) | -4.7 / -2.7 | -11.6 / -2.9 | +0.4 / +0.7 | -3.8 / -4.0 | -5.2 / -6.0 |
+| **residual, stage one also as a feature, "aug" (2)** | **-5.1 / -3.1** | **-11.2 / -3.7** | **-1.3 / -1.0** | **-4.1 / -4.2** | **-5.6 / -6.3** |
+| E3, two targets (2) | -5.1 / -3.0 | -10.1 / -3.7 | -1.7 / -1.4 | -4.1 / -4.3 | -5.7 / -6.3 |
 | stage one only as a feature, gated (2) | -4.4 / -2.6 | -7.9 / -3.1 | -1.6 / -1.4 | -4.0 / -4.2 | -5.8 / -6.4 |
 | stage one alone | +6.2 / +5.7 | -6.0 / +2.4 | +7.3 / +7.5 | -4.0 / -4.2 | -5.2 / -6.0 |
 
 **Decision:** the two-target idea is rejected; with equal numbers of models it is no better than
 "aug", which is simpler. The full model changes from "hybrid" to "aug". Costs and limits:
 Favorita panel RMSE is 0.4 % worse than with the plain residual model, and more Favorita series
-are more than 2 % worse than stage one (45 against 33 of 1,187). The lead on Rossmann is small
-(about 1 %) and rests on one split and few seeds. The online gate improves every panel again
-(Rossmann -2.0 / -1.7) but stays a candidate under the rules of section 5.
+are more than 2 % worse than stage one (49 against 32 of 1,187). The lead on Rossmann is small
+(about 1 %) and rests on one split and few seeds. The online gate improves the three large panels again
+(Rossmann -2.1 / -1.8) but stays a candidate under the rules of section 5.
 LightGBM alone and the full model always get the same number of seeds (five).
 
 ## 5. Ablation (`src/arlrx2/ablation.py`)

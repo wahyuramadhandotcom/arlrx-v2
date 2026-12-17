@@ -1,0 +1,126 @@
+dataset,model,gate,panel_rmse,panel_vs_direct3_pct,geo_vs_direct3_pct,n_worse_2pct_than_s1,n_series
+pharma_daily,direct3,-,1.0545,0.0,0.0,7,8
+pharma_daily,direct1,-,1.0549,0.043,0.118,6,8
+pharma_daily,stage one,-,1.012,-4.025,-4.242,0,8
+pharma_daily,feature,-,1.0529,-0.145,-0.186,7,8
+pharma_daily,base,none,1.0644,0.941,0.781,8,8
+pharma_daily,base,ewg,1.0139,-3.844,-4.077,0,8
+pharma_daily,base,ewg_online,1.0134,-3.893,-4.101,0,8
+pharma_daily,E1,none,1.0521,-0.223,-0.319,7,8
+pharma_daily,E1,ewg,1.013,-3.93,-4.146,0,8
+pharma_daily,E1,ewg_online,1.0131,-3.928,-4.127,0,8
+pharma_daily,E2,none,1.049,-0.522,-0.584,6,8
+pharma_daily,E2,ewg,1.0126,-3.969,-4.175,0,8
+pharma_daily,E2,ewg_online,1.0128,-3.955,-4.145,0,8
+pharma_daily,E3,none,1.0468,-0.727,-0.693,7,8
+pharma_daily,E3,ewg,1.0116,-4.065,-4.255,0,8
+pharma_daily,E3,ewg_online,1.012,-4.028,-4.209,0,8
+pharma_daily,hybrid x2,none,1.0597,0.493,0.349,8,8
+pharma_daily,hybrid x2,ewg,1.0144,-3.802,-4.027,0,8
+pharma_daily,hybrid x2,ewg_online,1.0136,-3.873,-4.07,0,8
+pharma_daily,aug x2,none,1.0469,-0.722,-0.682,6,8
+pharma_daily,aug x2,ewg,1.0117,-4.054,-4.243,0,8
+pharma_daily,aug x2,ewg_online,1.0121,-4.019,-4.195,0,8
+pharma_daily,feature x2,none,1.0516,-0.275,-0.315,7,8
+pharma_daily,feature x2,ewg,1.0126,-3.971,-4.175,0,8
+pharma_daily,feature x2,ewg_online,1.0127,-3.957,-4.148,0,8
+pharma_weekly,direct3,-,1.0744,0.0,0.0,6,8
+pharma_weekly,direct1,-,1.0837,0.864,0.605,6,8
+pharma_weekly,stage one,-,1.0181,-5.239,-5.963,0,8
+pharma_weekly,feature,-,1.0881,1.278,2.217,6,8
+pharma_weekly,base,none,1.0895,1.403,1.08,5,8
+pharma_weekly,base,ewg,1.0181,-5.239,-5.963,0,8
+pharma_weekly,base,ewg_online,1.0163,-5.41,-6.221,0,8
+pharma_weekly,E1,none,1.0731,-0.123,0.273,6,8
+pharma_weekly,E1,ewg,1.0147,-5.556,-6.221,0,8
+pharma_weekly,E1,ewg_online,1.014,-5.622,-6.268,1,8
+pharma_weekly,E2,none,1.0693,-0.474,-0.272,5,8
+pharma_weekly,E2,ewg,1.0138,-5.64,-6.305,0,8
+pharma_weekly,E2,ewg_online,1.012,-5.81,-6.386,1,8
+pharma_weekly,E3,none,1.0725,-0.173,0.923,6,8
+pharma_weekly,E3,ewg,1.0127,-5.746,-6.32,0,8
+pharma_weekly,E3,ewg_online,1.0128,-5.729,-6.153,2,8
+pharma_weekly,hybrid x2,none,1.0889,1.353,0.921,4,8
+pharma_weekly,hybrid x2,ewg,1.0181,-5.239,-5.963,0,8
+pharma_weekly,hybrid x2,ewg_online,1.0165,-5.385,-6.176,0,8
+pharma_weekly,aug x2,none,1.0666,-0.725,0.364,6,8
+pharma_weekly,aug x2,ewg,1.014,-5.618,-6.286,0,8
+pharma_weekly,aug x2,ewg_online,1.0133,-5.691,-6.306,2,8
+pharma_weekly,feature x2,none,1.0805,0.565,1.195,6,8
+pharma_weekly,feature x2,ewg,1.0119,-5.818,-6.387,0,8
+pharma_weekly,feature x2,ewg_online,1.0118,-5.826,-6.255,2,8
+m5,direct3,-,85.0874,0.0,0.0,1,70
+m5,direct1,-,85.2943,0.243,0.414,2,70
+m5,stage one,-,90.3501,6.185,5.69,0,70
+m5,feature,-,81.2457,-4.515,-2.485,0,70
+m5,base,none,81.1829,-4.589,-2.332,0,70
+m5,base,ewg,81.3098,-4.44,-2.338,0,70
+m5,base,ewg_online,81.2614,-4.497,-2.361,0,70
+m5,E1,none,80.6933,-5.164,-2.907,0,70
+m5,E1,ewg,80.8157,-5.02,-2.817,0,70
+m5,E1,ewg_online,80.7787,-5.064,-2.842,0,70
+m5,E2,none,80.8708,-4.956,-2.866,0,70
+m5,E2,ewg,80.8516,-4.978,-2.861,0,70
+m5,E2,ewg_online,80.88,-4.945,-2.843,0,70
+m5,E3,none,80.6476,-5.218,-3.072,0,70
+m5,E3,ewg,80.7727,-5.071,-2.985,0,70
+m5,E3,ewg_online,80.7302,-5.121,-2.997,0,70
+m5,hybrid x2,none,80.9853,-4.821,-2.71,0,70
+m5,hybrid x2,ewg,81.0764,-4.714,-2.652,0,70
+m5,hybrid x2,ewg_online,81.0447,-4.751,-2.674,0,70
+m5,aug x2,none,80.6052,-5.268,-3.104,0,70
+m5,aug x2,ewg,80.7074,-5.148,-3.051,0,70
+m5,aug x2,ewg_online,80.6698,-5.192,-3.053,0,70
+m5,feature x2,none,81.3045,-4.446,-2.564,0,70
+m5,feature x2,ewg,81.3099,-4.439,-2.552,0,70
+m5,feature x2,ewg_online,81.3028,-4.448,-2.552,0,70
+rossmann,direct3,-,887.8643,0.0,0.0,108,1115
+rossmann,direct1,-,891.5338,0.413,0.361,113,1115
+rossmann,stage one,-,952.3423,7.262,7.525,0,1115
+rossmann,feature,-,862.1034,-2.901,-3.138,30,1115
+rossmann,base,none,875.6074,-1.38,-1.02,65,1115
+rossmann,base,ewg,892.5478,0.528,0.87,0,1115
+rossmann,base,ewg_online,884.9171,-0.332,0.1,2,1115
+rossmann,E1,none,860.8718,-3.04,-2.787,36,1115
+rossmann,E1,ewg,878.1775,-1.091,-0.729,1,1115
+rossmann,E1,ewg_online,871.5293,-1.84,-1.491,2,1115
+rossmann,E2,none,853.4291,-3.878,-3.7,17,1115
+rossmann,E2,ewg,867.4209,-2.303,-1.994,2,1115
+rossmann,E2,ewg_online,862.0532,-2.907,-2.644,2,1115
+rossmann,E3,none,855.8991,-3.6,-3.39,22,1115
+rossmann,E3,ewg,872.4537,-1.736,-1.379,1,1115
+rossmann,E3,ewg_online,866.1328,-2.448,-2.147,2,1115
+rossmann,hybrid x2,none,875.3148,-1.413,-1.074,65,1115
+rossmann,hybrid x2,ewg,891.1092,0.365,0.708,0,1115
+rossmann,hybrid x2,ewg_online,883.8599,-0.451,-0.026,2,1115
+rossmann,aug x2,none,856.2993,-3.555,-3.272,28,1115
+rossmann,aug x2,ewg,876.1077,-1.324,-0.961,0,1115
+rossmann,aug x2,ewg_online,869.0815,-2.116,-1.785,0,1115
+rossmann,feature x2,none,857.5706,-3.412,-3.515,19,1115
+rossmann,feature x2,ewg,873.447,-1.624,-1.352,1,1115
+rossmann,feature x2,ewg_online,866.247,-2.435,-2.244,1,1115
+favorita,direct3,-,357.6973,0.0,0.0,269,1187
+favorita,direct1,-,367.0547,2.616,0.571,289,1187
+favorita,stage one,-,336.2135,-6.006,2.361,0,1187
+favorita,feature,-,350.4843,-2.016,-2.614,88,1187
+favorita,base,none,325.0725,-9.121,-1.997,85,1187
+favorita,base,ewg,315.9723,-11.665,-2.706,28,1187
+favorita,base,ewg_online,315.8848,-11.689,-2.814,27,1187
+favorita,E1,none,329.2875,-7.942,-3.133,60,1187
+favorita,E1,ewg,320.7363,-10.333,-3.322,44,1187
+favorita,E1,ewg_online,320.2768,-10.461,-3.404,42,1187
+favorita,E2,none,336.9904,-5.789,-3.001,84,1187
+favorita,E2,ewg,325.5288,-8.993,-3.327,59,1187
+favorita,E2,ewg_online,324.1329,-9.383,-3.428,58,1187
+favorita,E3,none,328.8585,-8.062,-3.587,64,1187
+favorita,E3,ewg,321.5881,-10.095,-3.662,56,1187
+favorita,E3,ewg_online,320.1189,-10.506,-3.8,53,1187
+favorita,hybrid x2,none,328.7225,-8.1,-2.237,84,1187
+favorita,hybrid x2,ewg,316.2463,-11.588,-2.859,32,1187
+favorita,hybrid x2,ewg_online,315.9791,-11.663,-2.998,31,1187
+favorita,aug x2,none,323.5641,-9.542,-3.638,57,1187
+favorita,aug x2,ewg,317.5024,-11.237,-3.715,49,1187
+favorita,aug x2,ewg_online,316.7417,-11.45,-3.835,47,1187
+favorita,feature x2,none,349.0398,-2.42,-2.856,77,1187
+favorita,feature x2,ewg,329.3479,-7.926,-3.095,54,1187
+favorita,feature x2,ewg_online,327.8755,-8.337,-3.222,51,1187

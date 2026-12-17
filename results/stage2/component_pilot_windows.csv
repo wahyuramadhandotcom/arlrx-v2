@@ -1,0 +1,103 @@
+dataset,model,learner,leaves,seeds,panel_rmse,vs_stage1_pct,geo_ratio_vs_stage1,n_series,n_worse_2pct,worst_ratio,minutes
+m5,S1 adaptive (component B),,,,90.3501,0.0,1.0,70,0,1.0,0.75
+m5,S1 no discounting,,,,91.2129,0.955,1.00954,70,16,1.127,0.8
+m5,S1 frozen after validation,,,,92.9482,2.876,1.02414,70,22,1.235,0.96
+m5,S1 without closure handling,,,,125.3646,38.754,1.20561,70,60,1.685,1.16
+m5,"hybrid, w=1",lightgbm,31,42,82.9033,-8.242,0.92992,70,0,1.003,1.48
+m5,"hybrid, scalar gate",lightgbm,31,42,82.9905,-8.146,0.9313,70,0,0.986,1.63
+m5,"hybrid, panel gate",lightgbm,31,42,83.1607,-7.957,0.93219,70,0,0.986,1.63
+m5,"hybrid, evidence-weighted gate",lightgbm,31,42,82.9201,-8.224,0.93046,70,0,0.988,1.63
+m5,"aug, w=1",lightgbm,31,42,82.9692,-8.169,0.92809,70,0,0.983,1.88
+m5,"aug, scalar gate",lightgbm,31,42,83.0849,-8.041,0.93,70,0,0.982,2.06
+m5,"aug, panel gate",lightgbm,31,42,83.1371,-7.983,0.92979,70,0,0.982,2.06
+m5,"aug, evidence-weighted gate",lightgbm,31,42,82.9871,-8.149,0.92873,70,0,0.983,2.06
+m5,feature,lightgbm,31,42,83.1174,-8.005,0.93116,70,0,0.993,2.27
+m5,direct,lightgbm,31,42,88.8259,-1.687,0.97084,70,7,1.241,2.45
+m5,direct_v1,lightgbm,31,42,88.7159,-1.809,0.98238,70,13,1.13,2.59
+pharma_daily,S1 adaptive (component B),,,,1.012,0.0,1.0,8,0,1.0,0.04
+pharma_daily,S1 no discounting,,,,1.0115,-0.049,0.99948,8,0,1.012,0.05
+pharma_daily,S1 frozen after validation,,,,1.0104,-0.166,0.99871,8,1,1.035,0.08
+pharma_daily,S1 without closure handling,,,,1.012,0.0,1.0,8,0,1.0,0.11
+pharma_daily,"hybrid, w=1",lightgbm,31,42,1.0644,5.174,1.05245,8,8,1.075,0.23
+pharma_daily,"hybrid, scalar gate",lightgbm,31,42,1.0173,0.521,1.00435,8,0,1.009,0.31
+pharma_daily,"hybrid, panel gate",lightgbm,31,42,1.0148,0.274,1.00263,8,0,1.006,0.31
+pharma_daily,"hybrid, evidence-weighted gate",lightgbm,31,42,1.0139,0.188,1.00171,8,0,1.005,0.31
+pharma_daily,"aug, w=1",lightgbm,31,42,1.0472,3.472,1.0384,8,7,1.069,0.39
+pharma_daily,"aug, scalar gate",lightgbm,31,42,1.0113,-0.068,0.99989,8,0,1.006,0.47
+pharma_daily,"aug, panel gate",lightgbm,31,42,1.0115,-0.049,1.00007,8,0,1.004,0.47
+pharma_daily,"aug, evidence-weighted gate",lightgbm,31,42,1.0112,-0.086,0.99957,8,0,1.003,0.47
+pharma_daily,feature,lightgbm,31,42,1.0529,4.042,1.04236,8,7,1.072,0.55
+pharma_daily,direct,lightgbm,31,42,1.0549,4.238,1.04552,8,6,1.094,0.64
+pharma_daily,direct_v1,lightgbm,31,42,1.069,5.628,1.06231,8,6,1.106,0.73
+pharma_weekly,S1 adaptive (component B),,,,1.0181,0.0,1.0,8,0,1.0,0.01
+pharma_weekly,S1 no discounting,,,,1.0064,-1.152,0.99158,8,0,1.01,0.01
+pharma_weekly,S1 frozen after validation,,,,1.0206,0.24,0.99354,8,1,1.034,0.01
+pharma_weekly,S1 without closure handling,,,,1.0181,0.0,1.0,8,0,1.0,0.02
+pharma_weekly,"hybrid, w=1",lightgbm,31,42,1.0895,7.009,1.0749,8,5,1.257,0.14
+pharma_weekly,"hybrid, scalar gate",lightgbm,31,42,1.0202,0.203,1.00329,8,2,1.043,0.2
+pharma_weekly,"hybrid, panel gate",lightgbm,31,42,1.0157,-0.232,0.99752,8,0,1.008,0.2
+pharma_weekly,"hybrid, evidence-weighted gate",lightgbm,31,42,1.0181,0.0,1.0,8,0,1.0,0.2
+pharma_weekly,"aug, w=1",lightgbm,31,42,1.0731,5.399,1.07286,8,6,1.218,0.27
+pharma_weekly,"aug, scalar gate",lightgbm,31,42,1.0162,-0.191,0.99876,8,1,1.056,0.35
+pharma_weekly,"aug, panel gate",lightgbm,31,42,1.0122,-0.585,0.99568,8,1,1.023,0.35
+pharma_weekly,"aug, evidence-weighted gate",lightgbm,31,42,1.0135,-0.45,0.99642,8,0,1.014,0.35
+pharma_weekly,feature,lightgbm,31,42,1.0881,6.877,1.08699,8,6,1.249,0.42
+pharma_weekly,direct,lightgbm,31,42,1.0837,6.44,1.06985,8,6,1.199,0.49
+pharma_weekly,direct_v1,lightgbm,31,42,1.1412,12.091,1.1505,8,6,1.599,0.55
+rossmann,S1 adaptive (component B),,,,952.3423,0.0,1.0,1115,0,1.0,5.72
+rossmann,S1 no discounting,,,,948.4153,-0.412,0.99649,1115,69,1.158,6.5
+rossmann,S1 frozen after validation,,,,975.6221,2.444,1.01998,1115,424,1.387,9.78
+rossmann,S1 without closure handling,,,,952.3423,0.0,1.0,1115,0,1.0,13.63
+rossmann,"hybrid, w=1",lightgbm,31,42,874.0699,-8.219,0.92023,1115,54,1.09,14.07
+rossmann,"hybrid, scalar gate",lightgbm,31,42,896.2,-5.895,0.9431,1115,3,1.04,14.4
+rossmann,"hybrid, panel gate",lightgbm,31,42,890.5429,-6.489,0.93684,1115,1,1.024,14.4
+rossmann,"hybrid, evidence-weighted gate",lightgbm,31,42,894.6089,-6.062,0.94086,1115,1,1.022,14.4
+rossmann,"aug, w=1",lightgbm,31,42,862.1081,-9.475,0.90537,1115,22,1.098,14.8
+rossmann,"aug, scalar gate",lightgbm,31,42,886.5444,-6.909,0.93406,1115,3,1.034,15.18
+rossmann,"aug, panel gate",lightgbm,31,42,884.2246,-7.153,0.92824,1115,1,1.024,15.18
+rossmann,"aug, evidence-weighted gate",lightgbm,31,42,886.4296,-6.921,0.93148,1115,1,1.022,15.19
+rossmann,feature,lightgbm,31,42,867.8929,-8.868,0.90539,1115,16,1.407,15.66
+rossmann,direct,lightgbm,31,42,910.7858,-4.364,0.95138,1115,161,1.464,16.07
+rossmann,direct_v1,lightgbm,31,42,1141.3942,19.851,1.17869,1115,940,2.875,16.38
+favorita,S1 adaptive (component B),,,,336.2135,0.0,1.0,1187,0,1.0,6.92
+favorita,S1 no discounting,,,,371.3892,10.462,1.03457,1187,415,2.52,8.22
+favorita,S1 frozen after validation,,,,343.2665,2.098,1.03127,1187,553,1.546,13.6
+favorita,S1 without closure handling,,,,443.37,31.872,1.13735,1187,862,1.958,20.09
+favorita,"hybrid, w=1",lightgbm,31,42,325.8351,-3.087,0.95359,1187,45,1.469,21.2
+favorita,"hybrid, scalar gate",lightgbm,31,42,318.5446,-5.255,0.95476,1187,23,1.149,22.17
+favorita,"hybrid, panel gate",lightgbm,31,42,325.9505,-3.053,0.96366,1187,30,1.286,22.17
+favorita,"hybrid, evidence-weighted gate",lightgbm,31,42,318.4764,-5.276,0.95305,1187,27,1.152,22.17
+favorita,"aug, w=1",lightgbm,31,42,326.0935,-3.01,0.94978,1187,48,1.416,23.22
+favorita,"aug, scalar gate",lightgbm,31,42,321.1406,-4.483,0.95162,1187,35,1.194,24.09
+favorita,"aug, panel gate",lightgbm,31,42,325.6362,-3.146,0.95214,1187,44,1.374,24.09
+favorita,"aug, evidence-weighted gate",lightgbm,31,42,321.0217,-4.519,0.94967,1187,42,1.21,24.09
+favorita,feature,lightgbm,31,42,358.8238,6.725,0.96092,1187,83,1.614,25.21
+favorita,direct,lightgbm,31,42,368.9324,9.732,0.99766,1187,350,2.029,26.51
+favorita,direct_v1,lightgbm,31,42,400.1459,19.015,1.07337,1187,751,2.35,27.64
+m5,S1 adaptive (component B),,,,90.3501,0.0,1.0,70,0,1.0,0.82
+m5,"hybrid, w=1",lightgbm,127,42,81.1829,-10.146,0.9241,70,0,0.993,1.27
+m5,"hybrid, scalar gate",lightgbm,127,42,81.3291,-9.984,0.92504,70,0,0.992,1.61
+m5,"hybrid, panel gate",lightgbm,127,42,82.1783,-9.045,0.92899,70,0,0.984,1.61
+m5,"hybrid, evidence-weighted gate",lightgbm,127,42,81.3098,-10.006,0.92404,70,0,0.988,1.61
+m5,feature,lightgbm,127,42,81.2457,-10.077,0.92265,70,0,1.019,1.99
+m5,direct,lightgbm,127,42,85.2943,-5.596,0.95008,70,2,1.345,2.35
+rossmann,S1 adaptive (component B),,,,952.3423,0.0,1.0,1115,0,1.0,0.34
+rossmann,"hybrid, w=1",lightgbm,127,42,875.6074,-8.057,0.92053,1115,65,1.108,1.0
+rossmann,"hybrid, scalar gate",lightgbm,127,42,893.8761,-6.139,0.94062,1115,3,1.049,1.68
+rossmann,"hybrid, panel gate",lightgbm,127,42,889.367,-6.613,0.93524,1115,1,1.021,1.68
+rossmann,"hybrid, evidence-weighted gate",lightgbm,127,42,892.5478,-6.279,0.9381,1115,0,1.019,1.68
+rossmann,feature,lightgbm,127,42,862.1034,-9.475,0.90083,1115,30,1.3,2.36
+rossmann,direct,lightgbm,127,42,891.5338,-6.385,0.93338,1115,113,1.322,3.0
+favorita,S1 adaptive (component B),,,,336.2135,0.0,1.0,1187,0,1.0,0.56
+favorita,"hybrid, w=1",lightgbm,127,42,325.0725,-3.314,0.95743,1187,85,1.485,1.8
+favorita,"hybrid, scalar gate",lightgbm,127,42,316.2825,-5.928,0.95279,1187,24,1.071,2.81
+favorita,"hybrid, panel gate",lightgbm,127,42,323.3607,-3.823,0.96404,1187,37,1.175,2.82
+favorita,"hybrid, evidence-weighted gate",lightgbm,127,42,315.9723,-6.02,0.95051,1187,28,1.137,2.82
+favorita,feature,lightgbm,127,42,350.4843,4.245,0.95141,1187,88,1.547,4.05
+favorita,direct,lightgbm,127,42,367.0547,9.173,0.98252,1187,289,1.936,5.36
+m5,S1 adaptive (component B),,,,90.3501,0.0,1.0,70,0,1.0,0.53
+m5,"hybrid, w=1",xgboost,6,42,83.0285,-8.104,0.93302,70,0,1.019,0.74
+m5,"hybrid, scalar gate",xgboost,6,42,83.0575,-8.071,0.93446,70,0,1.008,0.9
+m5,"hybrid, panel gate",xgboost,6,42,83.5064,-7.575,0.93666,70,0,0.992,0.9
+m5,"hybrid, evidence-weighted gate",xgboost,6,42,82.9878,-8.149,0.93324,70,0,1.007,0.9
+m5,direct,xgboost,6,42,87.0797,-3.62,0.96421,70,8,1.158,1.07
