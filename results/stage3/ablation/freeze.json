@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "chosen": "full",
+  "reason": "no alternative meets the rules; the full model is kept",
+  "rule": {
+    "gain": 0.995,
+    "loss": 1.005,
+    "harm": 1.02,
+    "harm_groups": [
+      "pharma",
+      "favorita"
+    ]
+  },
+  "fit_code": "4c7242c61e82",
+  "eval_code": "f97b5ffa0221"
+}

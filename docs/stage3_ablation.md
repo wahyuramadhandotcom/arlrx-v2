@@ -1,8 +1,8 @@
 # Stage 3: development runs and ablation
 
-Date: 2026-12-17. Decisions D10, D12 and D15. Everything here is **exploratory** (development
-data). No confirmation file is read. No official result exists yet; this document describes the
-procedure, which is fixed before the results.
+Date: 2026-12-17, results 2026-12-19. Decisions D10, D12, D15 and D16. Everything here is
+**exploratory** (development data). No confirmation file is read. Sections 1 to 6 describe the
+procedure, fixed before the results; section 7 summarises the results.
 
 ## 1. What is run
 
@@ -90,3 +90,33 @@ method would have lost on the development data, and that would be reported.
   and day of week (weekly: per product).
 - The published AR-LRX on PharmaSales drops the first lags before splitting, so its primary test
   block starts a few periods later; the comparison uses the rows both cover (over 99 %).
+
+## 7. Results (D16)
+
+Run on the reference machine: 385 of 385 jobs, commit d816545, 34.2 h. All numbers:
+`results/stage3/ablation/report.md`. **Decision: the full model stays** (no alternative meets rule 2).
+
+Full model against LightGBM with the same inputs (geometric mean of series RMSE, %):
+
+| Dataset | Primary split | Mean of four origins | Splits with interval below 0 |
+|---|---|---|---|
+| Favorita | -3.6 | -3.7 | 5 of 5 |
+| M5 | -4.5 | -3.0 | 3 of 5 |
+| Rossmann | -0.9 | -2.8 | 1 of 5 |
+| PharmaSales daily | -2.2 | -1.4 | 1 of 5 |
+| PharmaSales weekly | -2.7 | -2.4 | 0 of 5 |
+
+Factorial (published AR-LRX to the full model), geometric mean, mean over five splits: B is the largest
+and clearest effect (-3 to -9 %, except weekly PharmaSales); C helps on all but weekly PharmaSales
+(-1.7 to -10 %); A is about 0 (Favorita -1.0 %); B and C overlap (interaction +0.9 to +5.0 %).
+
+What this means for the claims:
+- B is the main contribution, and it is not only data cleaning: LightGBM gets the same closure rules
+  and loses.
+- The gate matches the per-series scalar gate in accuracy, and protects against the ungated model
+  (PharmaSales 7 against 32 harmed series), but harms **more** series than the scalar gate on Favorita
+  (427 against 340). It cannot be sold as better protection than the scalar gate.
+- On Rossmann the lead over LightGBM is small and clear at one origin only. Weekly PharmaSales
+  (8 series) cannot separate the models.
+- The Stage 2 PharmaSales leads over LightGBM (-4.1 % and -5.6 %) were too large: that LightGBM had a
+  fixed 900 trees; with the grid the leads are -2.0 % and -1.6 % (panel RMSE, primary split).

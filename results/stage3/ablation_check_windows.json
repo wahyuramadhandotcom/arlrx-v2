@@ -1,0 +1,357 @@
+{
+  "platform": "Windows-10-10.0.22621-SP0",
+  "python": "3.10.11",
+  "fit_code": "4c7242c61e82",
+  "n_checks": 87,
+  "all_ok": true,
+  "checks": {
+    "registry: 26 configurations, 16 trainings (D10)": {
+      "ok": true,
+      "detail": ""
+    },
+    "registry: the full model is the aug model with the evidence-weighted gate (D12)": {
+      "ok": true,
+      "detail": ""
+    },
+    "origins: 42 test days, 84 validation days, steps of 42, the latest ends on the last day": {
+      "ok": true,
+      "detail": ""
+    },
+    "a cell holds no row after its test block; blocks do not overlap": {
+      "ok": true,
+      "detail": ""
+    },
+    "lightgbm: the first n trees of a longer model are the shorter model": {
+      "ok": true,
+      "detail": "max abs diff 0.0e+00"
+    },
+    "xgboost: the first n trees of a longer model are the shorter model": {
+      "ok": true,
+      "detail": "max abs diff 0.0e+00"
+    },
+    "leakage test: the first changed period is the first test period": {
+      "ok": true,
+      "detail": ""
+    },
+    "adaptive__lightgbm__v2__aug: test outcomes do not change choice, validation output or the first test day": {
+      "ok": true,
+      "detail": ""
+    },
+    "linear__xgboost__v1__hybrid: test outcomes do not change choice, validation output or the first test day": {
+      "ok": true,
+      "detail": ""
+    },
+    "structural__lightgbm__v2__aug: test outcomes do not change choice, validation output or the first test day": {
+      "ok": true,
+      "detail": ""
+    },
+    "none__lightgbm__v2__direct: test outcomes do not change choice, validation output or the first test day": {
+      "ok": true,
+      "detail": ""
+    },
+    "leakage test: the first changed period is the first validation period": {
+      "ok": true,
+      "detail": ""
+    },
+    "adaptive__lightgbm__v2__aug: validation outcomes do not change the first validation day": {
+      "ok": true,
+      "detail": ""
+    },
+    "linear__xgboost__v1__hybrid: validation outcomes do not change the first validation day": {
+      "ok": true,
+      "detail": ""
+    },
+    "structural__lightgbm__v2__aug: validation outcomes do not change the first validation day": {
+      "ok": true,
+      "detail": ""
+    },
+    "none__lightgbm__v2__direct: validation outcomes do not change the first validation day": {
+      "ok": true,
+      "detail": ""
+    },
+    "validation gates ignore test outcomes": {
+      "ok": true,
+      "detail": ""
+    },
+    "online gate equals the validation gate in the first test block": {
+      "ok": true,
+      "detail": ""
+    },
+    "refitted LightGBM equals the fixed one until its first refit": {
+      "ok": true,
+      "detail": ""
+    },
+    "series RMSE on the original scale, planned closures 0": {
+      "ok": true,
+      "detail": ""
+    },
+    "bootstrap with unit weights returns the point estimates": {
+      "ok": true,
+      "detail": ""
+    },
+    "series draws are shared by the splits of a dataset": {
+      "ok": true,
+      "detail": ""
+    },
+    "factorial effects: known values recovered": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: ties keep the full model": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: 0.4 % better is not enough": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: 0.6 % better everywhere replaces it": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: a loss of 0.6 % on one dataset blocks it": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: daily and weekly PharmaSales count as one dataset": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: online gate needs no additional harmed series": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: the harm rule concerns the online gate only": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: the best score wins among several": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: a level missing on one dataset cannot be chosen": {
+      "ok": true,
+      "detail": ""
+    },
+    "freezing: no decision while a cell is missing": {
+      "ok": true,
+      "detail": ""
+    },
+    "pharma_weekly: primary split and closures are those of Stage 2": {
+      "ok": true,
+      "detail": ""
+    },
+    "pharma_weekly roll0: linear first stage per product equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 1.8e-15 SD; lags [2, 1, 1, 1, 1, 10, 1, 1]"
+    },
+    "pharma_weekly roll1: linear first stage per product equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 1.8e-15 SD; lags [2, 1, 1, 1, 1, 10, 1, 1]"
+    },
+    "pharma_weekly roll2: linear first stage per product equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 2.7e-15 SD; lags [2, 1, 1, 1, 1, 1, 1, 1]"
+    },
+    "pharma_weekly roll3: linear first stage per product equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 2.7e-15 SD; lags [1, 1, 1, 1, 1, 1, 1, 1]"
+    },
+    "pharma_weekly primary: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 0.995"
+    },
+    "pharma_weekly roll0: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "pharma_weekly roll1: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "pharma_weekly roll2: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "pharma_weekly roll3: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "pharma_daily: primary split and closures are those of Stage 2": {
+      "ok": true,
+      "detail": ""
+    },
+    "pharma_daily roll0: linear first stage per product equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 3.7e-15 SD; lags [7, 14, 1, 1, 1, 4, 1, 1]"
+    },
+    "pharma_daily roll1: linear first stage per product equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 4.0e-15 SD; lags [7, 14, 1, 1, 1, 4, 1, 1]"
+    },
+    "pharma_daily roll2: linear first stage per product equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 3.3e-15 SD; lags [7, 21, 1, 1, 1, 4, 1, 1]"
+    },
+    "pharma_daily roll3: linear first stage per product equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 9.3e-15 SD; lags [7, 21, 7, 1, 1, 4, 1, 1]"
+    },
+    "pharma_daily primary: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 0.998"
+    },
+    "pharma_daily roll0: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "pharma_daily roll1: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "pharma_daily roll2: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "pharma_daily roll3: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "m5: primary split and closures are those of Stage 2": {
+      "ok": true,
+      "detail": ""
+    },
+    "m5 primary: linear first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 4.3e-07 (log scale)"
+    },
+    "m5 primary: earlier gating rule gives the stored weights": {
+      "ok": true,
+      "detail": "70 series"
+    },
+    "m5 primary: structural first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 0.0e+00 (log scale)"
+    },
+    "m5 primary: ets first stage agrees with the stored trace": {
+      "ok": true,
+      "detail": "median diff 0.0e+00, max 0.0e+00 (log scale), RMSE ratio - 1 = 0.0e+00"
+    },
+    "m5 roll3: linear first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 4.3e-07 (log scale)"
+    },
+    "m5 roll3: earlier gating rule gives the stored weights": {
+      "ok": true,
+      "detail": "70 series"
+    },
+    "m5 roll3: structural first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 0.0e+00 (log scale)"
+    },
+    "m5 roll3: ets first stage agrees with the stored trace": {
+      "ok": true,
+      "detail": "median diff 0.0e+00, max 0.0e+00 (log scale), RMSE ratio - 1 = 0.0e+00"
+    },
+    "m5 primary: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "m5 roll0: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "m5 roll1: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "m5 roll2: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "m5 roll3: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "rossmann: primary split and closures are those of Stage 2": {
+      "ok": true,
+      "detail": ""
+    },
+    "rossmann primary: linear first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 1.2e-07 (log scale)"
+    },
+    "rossmann primary: structural first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 0.0e+00 (log scale)"
+    },
+    "rossmann primary: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "rossmann roll0: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "rossmann roll1: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "rossmann roll2: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "rossmann roll3: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "1 lines, covered share 1.000"
+    },
+    "favorita: primary split and closures are those of Stage 2": {
+      "ok": true,
+      "detail": ""
+    },
+    "favorita primary: linear first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 4.8e-07 (log scale)"
+    },
+    "favorita primary: earlier gating rule gives the stored weights": {
+      "ok": true,
+      "detail": "1187 series"
+    },
+    "favorita primary: structural first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 0.0e+00 (log scale)"
+    },
+    "favorita roll3: linear first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 4.7e-07 (log scale)"
+    },
+    "favorita roll3: earlier gating rule gives the stored weights": {
+      "ok": true,
+      "detail": "1187 series"
+    },
+    "favorita roll3: structural first stage equals the stored trace": {
+      "ok": true,
+      "detail": "max abs diff 0.0e+00 (log scale)"
+    },
+    "favorita primary: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "favorita roll0: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "favorita roll1: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "favorita roll2: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    },
+    "favorita roll3: stored reference lines match the test rows": {
+      "ok": true,
+      "detail": "4 lines, covered share 1.000"
+    }
+  }
+}
