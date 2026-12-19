@@ -120,3 +120,22 @@ What this means for the claims:
   (8 series) cannot separate the models.
 - The Stage 2 PharmaSales leads over LightGBM (-4.1 % and -5.6 %) were too large: that LightGBM had a
   fixed 900 trees; with the grid the leads are -2.0 % and -1.6 % (panel RMSE, primary split).
+
+## 8. Deep-learning comparators (D17)
+
+Run after the freeze, on the primary split, as comparators only (they cannot change the design).
+
+```
+git add, commit                           src/ and tools/ must be committed
+tools\s3_run_dl.bat                       checks, fitting (.venv-dl), analysis (.venv); resumable
+tools\s3_run_dl.bat 10                    at most about 10 hours in this session
+```
+
+| Model | Inputs | Choice | Final |
+|---|---|---|---|
+| N-HiTS, TiDE | target, known covariates, calendar; closed days masked in the loss | 2 input lengths x 2 sizes, validation RMSE, seed 42, early stopping | refit on training + validation, five seeds, averaged |
+| Chronos-3-mini | context 256, known covariates, `cross_learning=False` | none (zero-shot) | mean forecast; 200 sampled series on Favorita and Rossmann |
+
+Output in `results/stage3/deep/`: `report.md`, `comparators.csv` (full model and LightGBM with the same inputs
+against each deep model, on the rows both cover), `selection.csv`, `run_log.csv`. Expected runtime about
+25 to 30 h (estimate).

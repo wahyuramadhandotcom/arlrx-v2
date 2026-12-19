@@ -3,7 +3,7 @@
 Working title: *AR-LRX v2: Evidence-Weighted Gating and Adaptive First Stages for Residual
 Hybrid Demand Forecasting, Confirmed on New Pharmaceutical and Retail Data.*
 
-- **Status:** Stage 2 complete (`docs/stage2_design.md`). Stage 3 ablation complete, design frozen (D16, `docs/stage3_ablation.md`); next, deep-learning comparators, then Stage 4 (prereg-v2). Private until the pre-registration
+- **Status:** Stage 2 complete (`docs/stage2_design.md`). Stage 3 ablation complete, design frozen (D16, `docs/stage3_ablation.md`); next, deep-learning comparators (`tools\s3_run_dl.bat`, D17), then Stage 4 (prereg-v2). Private until the pre-registration
   `prereg/PREREGISTRATION.md` is frozen at the git tag `prereg-v2` and archived.
 - **Design:** components are developed on four development datasets (PharmaSales,
   Rossmann, M5, Favorita); the frozen design is then tested once on confirmation datasets
