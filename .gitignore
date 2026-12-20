@@ -32,3 +32,9 @@ results/**/last_failure.txt
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# Code of the earlier study, cloned by tools/r0_rerun_setup.bat (public repository, tag results-v1)
+external/
+
+# Re-run records of co-authors are sent, not committed from their clones
+results/rerun_*/

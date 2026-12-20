@@ -1,7 +1,8 @@
 # AR-LRX v2
 
-Working title: *AR-LRX v2: Evidence-Weighted Gating and Adaptive First Stages for Residual
-Hybrid Demand Forecasting, Confirmed on New Pharmaceutical and Retail Data.*
+Working title: *Adaptive first stages for residual hybrid demand forecasting: evidence from new
+pharmaceutical and retail data* (D23). This repository is Study 2 of the paper; Study 1 is the
+earlier pre-registered study in the repository `signal-aware-gating` (D20).
 
 - **Status:** Stage 2 complete (`docs/stage2_design.md`). Stage 3 ablation complete, design frozen (D16, `docs/stage3_ablation.md`); deep-learning comparators complete (D17 to D19); next, Stage 4 (prereg-v2). Private until the pre-registration
   `prereg/PREREGISTRATION.md` is frozen at the git tag `prereg-v2` and archived.
@@ -44,7 +45,7 @@ python tools\s0_verify_manifests.py       checks data/raw against data/manifests
 
 `tools\s0_setup_and_check.bat` runs the three steps on Windows. The deep-learning comparators use a
 separate environment, `.venv-dl`, with `requirements-dl.txt` (decision D9). Stage 2 checks and pilots:
-`tools\s2_run_pilots.bat`. Stage 3 ablation (resumable): `tools\s3_run_ablation.bat`. The development scripts read the repository of the earlier study
+`tools\s2_run_pilots.bat`. Stage 3 ablation (resumable): `tools\s3_run_ablation.bat`. Re-run by a co-author on his own computer: `docs/rerun_guide.md` (`tools\r0_rerun_setup.bat`, `tools\r1_rerun_confirm.bat`). The development scripts read the repository of the earlier study
 (`signal-aware-gating`) from the sibling folder or from the path in `ARLRX_EARLIER`.
 
 ## Repository structure
