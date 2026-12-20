@@ -1,0 +1,88 @@
+{
+ "passed": 16,
+ "total": 16,
+ "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+ "python": "3.10.12",
+ "checks": [
+  {
+   "check": "guard: load() refuses every confirmation dataset while prereg-v2 is absent, before opening a file",
+   "passed": true,
+   "detail": "4 of 4 refused (tag prereg-v2 does not exist)"
+  },
+  {
+   "check": "guard: build_*() refuses a path inside data/confirm/ before opening it",
+   "passed": true,
+   "detail": "3 of 3 refused"
+  },
+  {
+   "check": "DFF: weekly grid from week 1 on Thursdays, demand = sum of move, flagged store-week is no record",
+   "passed": true,
+   "detail": "rows 311, series ['2', '5']"
+  },
+  {
+   "check": "DFF: selection keeps complete stores, drops a store opening after the window start and a store with few selling weeks",
+   "passed": true,
+   "detail": "{'candidates': 4, 'qualified': 2, 'selected': 2}"
+  },
+  {
+   "check": "DFF: DealShare, PriceIndex (reference = UPC median over the training block) and Holiday weeks",
+   "passed": true,
+   "detail": "two store-weeks and Thanksgiving 1990 as computed by hand"
+  },
+  {
+   "check": "DFF: leakage audit switches covariates to one-week lags when rows exist only for sales",
+   "passed": true,
+   "detail": "zero-move share 0.0"
+  },
+  {
+   "check": "IRPD: series = DrugCode x Unit; demand = sum of positive Quantity; Indonesian number format",
+   "passed": true,
+   "detail": "series ['P1|Strip', 'P1|Tab', 'P4|Tab']"
+  },
+  {
+   "check": "IRPD: days without lines are zero-demand rows marked closed; Holiday and Ramadan from the decrees",
+   "passed": true,
+   "detail": "closed rows 21"
+  },
+  {
+   "check": "IRPD: selection drops a rarely sold product and a product that starts after the window start",
+   "passed": true,
+   "detail": "{'0': {'candidates': 5, 'qualified': 3, 'selected': 3}}"
+  },
+  {
+   "check": "SPR: market folders with and without a space; series start at first sale; lagged promotion and price",
+   "passed": true,
+   "detail": "split {'train': ['2019-01-08', '2023-03-16'], 'validation': ['2023-03-17', '2024-02-06'], 'test': ['2024-02-07', '2024-12-31']}"
+  },
+  {
+   "check": "SPR pandemic origin: validation 2019-12-18 to 2020-03-10, test 2020-03-11 to 2020-04-21, later days dropped",
+   "passed": true,
+   "detail": "{'train': ['2019-01-08', '2019-12-17'], 'validation': ['2019-12-18', '2020-03-10'], 'test': ['2020-03-11', '2020-04-21']}"
+  },
+  {
+   "check": "Selection and earlier rows do not depend on later outcomes (changes from the validation start on)",
+   "passed": true,
+   "detail": "1713 earlier rows identical in the pandemic case"
+  },
+  {
+   "check": "Cap and permutation: at most CAP qualifiers per stratum, the same ones on every run",
+   "passed": true,
+   "detail": "['M1_7890000000011', 'M2_7890000000066']"
+  },
+  {
+   "check": "Rows are sorted by period, base and covariates are finite, rows align with the panel",
+   "passed": true,
+   "detail": "dff 311, irpd 3263, spr 11976, spr_pandemic 2343"
+  },
+  {
+   "check": "Compatibility with Stage 3 code: make_cell, published linear and structural stage, adaptive stage, features",
+   "passed": true,
+   "detail": "dff: [217, 46, 48]; irpd: [2282, 489, 492]; spr_pandemic: [1713, 420, 210]"
+  },
+  {
+   "check": "The builders never name the IRPD EDA folder except to exclude it",
+   "passed": true,
+   "detail": "1 line(s), exclusion only"
+  }
+ ]
+}
