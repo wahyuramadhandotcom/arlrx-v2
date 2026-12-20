@@ -1,0 +1,16 @@
+dataset,model,val_rmse,test_rmse,test_rmse_first_seed,val_ratio_to_lightgbm
+pharma_weekly,"LightGBM, same inputs",0.96225,1.03161,1.04291,1.0
+pharma_weekly,TiDE,0.95124,1.08901,1.07397,0.98856
+pharma_weekly,N-HiTS,1.06799,1.19022,1.28244,1.10989
+pharma_daily,"LightGBM, same inputs",1.00775,1.03137,1.0306,1.0
+pharma_daily,TiDE,1.00662,1.03595,1.03741,0.99888
+pharma_daily,N-HiTS,1.19802,1.02772,1.03035,1.18881
+m5,"LightGBM, same inputs",0.18676,0.17941,0.18022,1.0
+m5,TiDE,0.2047,0.19755,0.1975,1.09604
+m5,N-HiTS,0.21359,0.18751,0.19235,1.14364
+rossmann,"LightGBM, same inputs",0.15582,0.11279,0.11315,1.0
+rossmann,TiDE,0.22951,0.24601,0.27808,1.47291
+rossmann,N-HiTS,0.21461,0.11815,0.12935,1.3773
+favorita,"LightGBM, same inputs",0.40299,0.40187,0.403,1.0
+favorita,TiDE,0.44018,0.42911,0.46203,1.09228
+favorita,N-HiTS,0.41473,0.4251,0.42247,1.02913

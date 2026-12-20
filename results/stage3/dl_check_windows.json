@@ -1,0 +1,89 @@
+{
+  "platform": "Windows-10-10.0.22621-SP0",
+  "python": "3.10.11",
+  "code": "108f2c653da1",
+  "n_checks": 20,
+  "all_ok": true,
+  "checks": {
+    "closed day: input is the last open value of the same weekday": {
+      "ok": true,
+      "detail": ""
+    },
+    "open days are unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "frame: one row per series and period, mask 0 exactly on closed days": {
+      "ok": true,
+      "detail": ""
+    },
+    "frame: covariates are the panel's known covariates and the calendar": {
+      "ok": true,
+      "detail": ""
+    },
+    "test rows are those of the tree models, in the same order": {
+      "ok": true,
+      "detail": ""
+    },
+    "tide: changed outcomes from period t on leave the forecasts up to t unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "tide: same seed gives the same forecasts": {
+      "ok": true,
+      "detail": ""
+    },
+    "nhits: changed outcomes from period t on leave the forecasts up to t unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "nhits: same seed gives the same forecasts": {
+      "ok": true,
+      "detail": ""
+    },
+    "configuration choice and step count do not use test outcomes": {
+      "ok": true,
+      "detail": ""
+    },
+    "early stopping returns a step count": {
+      "ok": true,
+      "detail": "[200, 200]"
+    },
+    "the check before training (step 0) is never chosen as the step count": {
+      "ok": true,
+      "detail": ""
+    },
+    "per-window scaling: none for N-HiTS, robust for TiDE (D18)": {
+      "ok": true,
+      "detail": ""
+    },
+    "N-HiTS trains without divergence on a panel with a six-month gap": {
+      "ok": true,
+      "detail": "largest training loss 0.56"
+    },
+    "Chronos: the context ends at t - 1 and has at most 256 periods": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: future covariates are those of period t": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: cross_learning is off and one step is forecast": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: all series below 50,000 windows, a fixed sample of 200 above": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: pretrained model loads and forecasts": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: a forecast does not depend on the other windows in its batch": {
+      "ok": true,
+      "detail": "4.8e-07"
+    }
+  }
+}

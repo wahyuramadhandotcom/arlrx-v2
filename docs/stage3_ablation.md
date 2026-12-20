@@ -143,3 +143,17 @@ against each deep model, on the rows both cover), `selection.csv`, `run_log.csv`
 **Correction (D18).** The first N-HiTS run did not learn (step 0 chosen, divergence on windows with
 few open days). It was corrected and run again; TiDE and Chronos stand. The failed run is kept in
 `results/stage3/deep/failed_nhits_D18/`.
+
+**Results (D19).** Full model against each deep comparator, geometric mean of series RMSE, %
+(negative: full model more accurate; * interval includes 0):
+
+| Comparator | PS weekly | PS daily | M5 | Rossmann | Favorita |
+|---|---|---|---|---|---|
+| TiDE | -7.3 | -2.7 | -14.4 | -50.4 | -11.7 |
+| N-HiTS | -16.6 | -1.8 | -10.3 | -5.0* | -15.4 |
+| Chronos-3-mini, zero-shot (Rossmann, Favorita: 200 series) | +4.6* | -3.0 | -8.9 | -7.8* | -4.4 |
+
+The deep models are also weaker than LightGBM with the same inputs on the three retail panels. TiDE's
+weakness on Rossmann was already visible on the validation block (`diagnosis_val_test.csv`), so it is
+not a failed fit. Chronos is the only model ahead of the full model on any panel (weekly PharmaSales,
+not significant); this matters for the weekly confirmation data (DFF).
