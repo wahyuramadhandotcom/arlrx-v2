@@ -17,8 +17,9 @@ Fairness and leakage rules (docs/stage2_design.md, section 6.2; made precise in 
   * squared-error loss; grid of two input lengths x two sizes, chosen on the validation block
     with seed 42; early stopping on the last validation-length part of the training block;
     the chosen configuration is refitted on training + validation with five seeds for the
-    number of steps at which its early-stopping loss was lowest, and the five forecasts are
-    averaged.
+    number of steps at which its early-stopping loss was lowest (the check before training
+    excluded), and the five forecasts are averaged;
+  * per-window scaling: robust for TiDE, none for N-HiTS (D18).
 """
 from __future__ import annotations
 
@@ -43,6 +44,10 @@ VAL_CHECK = 100
 PATIENCE = 5                       # validation checks, i.e. 500 steps
 INPUT = {"D": (28, 56), "W": (13, 26)}
 SIZES = {"nhits": (128, 256), "tide": (64, 128)}
+# D18: per-window robust scaling made N-HiTS diverge on windows with few open days (training loss
+# above 10,000 on a synthetic panel with a six-month gap); the target is already on a stable scale
+# (log1p or training SD), so N-HiTS gets no further scaling. TiDE, with layer normalisation, keeps it.
+SCALER = {"nhits": "identity", "tide": "robust"}
 CHRONOS = "amazon/chronos-3-mini"
 CONTEXT = 256
 MAX_WINDOWS, SAMPLE, SAMPLE_SEED = 50_000, 200, 20261217
@@ -139,7 +144,7 @@ def make_model(model: str, cfg: Dict, covs: Sequence[str], seed: int, max_steps:
     from neuralforecast.models import NHITS, TiDE
     kw = dict(h=1, input_size=cfg["input_size"], loss=MSE(), valid_loss=MSE(), futr_exog_list=list(covs), max_steps=max_steps,
               val_check_steps=VAL_CHECK, early_stop_patience_steps=PATIENCE if early_stop else -1, batch_size=32,
-              windows_batch_size=1024, inference_windows_batch_size=4096, scaler_type="robust", random_seed=seed,
+              windows_batch_size=1024, inference_windows_batch_size=4096, scaler_type=SCALER[model], random_seed=seed,
               accelerator="cpu", logger=False, enable_checkpointing=False, enable_progress_bar=False, enable_model_summary=False)
     s = cfg["size"]
     if model == "nhits":
@@ -160,10 +165,15 @@ def rolling(df: pd.DataFrame, model_obj, start: int, end: int, val_size: int) ->
                             id_col="unique_id", time_col="ds", target_col="y")
     col = [c for c in r.columns if c not in ("unique_id", "ds", "cutoff", "y")][0]
     m = nf.models[0]
-    v = [(int(s), float(l)) for s, l in m.valid_trajectories]
-    tr = [int(s) for s, _ in m.train_trajectories]
-    steps = (min(v, key=lambda x: x[1])[0] if v else (max(tr) if tr else -1))     # step of the lowest early-stopping loss
-    return r[["unique_id", "ds", col]].rename(columns={col: "f"}), steps
+    return r[["unique_id", "ds", col]].rename(columns={col: "f"}), best_step(m.valid_trajectories, m.train_trajectories)
+
+
+def best_step(valid, train) -> int:
+    """Step of the lowest early-stopping loss. The check at step 0 is made before any training
+    and is never chosen (D18)."""
+    v = [(int(s), float(l)) for s, l in valid if int(s) > 0]
+    tr = [int(s) for s, _ in train]
+    return min(v, key=lambda x: x[1])[0] if v else (max(tr) if tr else -1)
 
 
 def align(rows: pd.DataFrame, fc: pd.DataFrame) -> np.ndarray:

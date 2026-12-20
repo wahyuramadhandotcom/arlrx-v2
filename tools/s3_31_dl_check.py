@@ -69,6 +69,22 @@ def neural_checks(d, c, T):
     key = lambda s: [(r["cfg"], r["val_rmse"], r["steps"]) for r in s["results"]] + [s["best"]]  # noqa: E731
     check("configuration choice and step count do not use test outcomes", key(s1) == key(s2))
     check("early stopping returns a step count", all(r["steps"] > 0 for r in s1["results"]), str([r["steps"] for r in s1["results"]]))
+    check("the check before training (step 0) is never chosen as the step count",
+          D.best_step([(0, 0.1), (100, 0.5), (200, 0.4)], [(1, 1.0)]) == 200 and D.best_step([(0, 0.1)], [(5, 1.0), (60, 1.0)]) == 60)
+    m = D.make_model("nhits", D.grid("nhits", "D")[0], covs, 42, 10, False)
+    t = D.make_model("tide", D.grid("tide", "D")[0], covs, 42, 10, False)
+    check("per-window scaling: none for N-HiTS, robust for TiDE (D18)",
+          m.scaler.scaler_type == "identity" and t.scaler.scaler_type == "robust")
+    gap = synthetic(T=T, U=6)
+    gap.panel.Y[200:380, :2] = np.nan
+    cg = make_cell(gap, "primary")
+    dg, _ = D.long_frame(cg)
+    from neuralforecast import NeuralForecast
+    mg = D.make_model("nhits", D.grid("nhits", "D")[1], covs, 42, 300, False)
+    nf = NeuralForecast([mg], freq=1)
+    nf.fit(dg[dg.ds < cg.panel.i_test])
+    worst = max(float(x) for _, x in nf.models[0].train_trajectories)
+    check("N-HiTS trains without divergence on a panel with a six-month gap", worst < 10, f"largest training loss {worst:.2f}")
 
 
 class Stub:

@@ -133,9 +133,13 @@ tools\s3_run_dl.bat 10                    at most about 10 hours in this session
 
 | Model | Inputs | Choice | Final |
 |---|---|---|---|
-| N-HiTS, TiDE | target, known covariates, calendar; closed days masked in the loss | 2 input lengths x 2 sizes, validation RMSE, seed 42, early stopping | refit on training + validation, five seeds, averaged |
+| N-HiTS, TiDE | target, known covariates, calendar; closed days masked in the loss; per-window scaling robust (TiDE) or none (N-HiTS, D18) | 2 input lengths x 2 sizes, validation RMSE, seed 42, early stopping | refit on training + validation, five seeds, averaged |
 | Chronos-3-mini | context 256, known covariates, `cross_learning=False` | none (zero-shot) | mean forecast; 200 sampled series on Favorita and Rossmann |
 
 Output in `results/stage3/deep/`: `report.md`, `comparators.csv` (full model and LightGBM with the same inputs
 against each deep model, on the rows both cover), `selection.csv`, `run_log.csv`. Expected runtime about
 25 to 30 h (estimate).
+
+**Correction (D18).** The first N-HiTS run did not learn (step 0 chosen, divergence on windows with
+few open days). It was corrected and run again; TiDE and Chronos stand. The failed run is kept in
+`results/stage3/deep/failed_nhits_D18/`.
