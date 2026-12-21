@@ -1,0 +1,88 @@
+{
+ "platform": "Windows-10-10.0.22621-SP0",
+ "python": "3.10.11",
+ "eval_code": "1ae2581927c7",
+ "fit_code": "fe66a54f2945",
+ "deep_code": "52fe5f6f83e0",
+ "commit": "f6fb884",
+ "dirty": false,
+ "n_checks": 15,
+ "all_ok": true,
+ "checks": {
+  "registered settings; H1-H3 comparators; series weights shared by splits with different numbers of blocks": {
+   "ok": true,
+   "detail": "2,000 replicates, seed 20261221, alpha 0.05, bound 0.5 %; comparators differ from the full model in one factor only",
+   "seconds": 0.0
+  },
+  "paired statistic equals the Stage 3 statistic when every ratio is defined (points, replicates, harmed series)": {
+   "ok": true,
+   "detail": "dff primary; irpd roll3; spr primary: points and replicates equal those of ablation_eval",
+   "seconds": 44.5
+  },
+  "statistic recomputed independently from the outcomes (original scale, clipping, planned closures)": {
+   "ok": true,
+   "detail": "S-direct against full: 2.455 % by both routes",
+   "seconds": 7.3
+  },
+  "a series with zero error under one forecast is left out on both sides and counted; empty replicates count against": {
+   "ok": true,
+   "detail": "1 series with zero error left out and counted; 2 series used; antisymmetric; 11 of 200 replicates without a defined ratio count against the hypothesis",
+   "seconds": 6.6
+  },
+  "one-sided limit below the bound exactly when the bootstrap p value is at most 0.05": {
+   "ok": true,
+   "detail": "963 bounds, including every order statistic near the limit",
+   "seconds": 0.1
+  },
+  "Holm-adjusted p values equal those of statsmodels": {
+   "ok": true,
+   "detail": "200 random sets of nine p values: identical to statsmodels",
+   "seconds": 9.0
+  },
+  "decision rule on constructed effects: superiority (H1, H2), non-inferiority at 0.5 % (H3), Holm, incomplete sets": {
+   "ok": true,
+   "detail": "9 of 9 decisions as constructed; undefined replicates count against; an incomplete set gives no decision; sensitivity uses the primary split",
+   "seconds": 0.2
+  },
+  "forecasts follow the confirmation plan (B-noclosure own job on IRPD and SPR, no ETS on DFF, earlier rule row)": {
+   "ok": true,
+   "detail": "dff 26, irpd 27, spr 27, spr_pandemic 27 configurations; B-noclosure equals the full model only on DFF; no B-ets on DFF",
+   "seconds": 11.7
+  },
+  "reference lines: ETS except DFF, refit on primary splits, deep-learning lines where registered": {
+   "ok": true,
+   "detail": "lines per dataset and split as registered (deep models on the primary split of DFF, IRPD, SPR; LSTM on SPR)",
+   "seconds": 29.8
+  },
+  "seasonal naive: DFF 52 weeks earlier; daily series x day-of-week median on training + validation only": {
+   "ok": true,
+   "detail": "DFF: value 52 weeks earlier on 48 rows; IRPD: series x weekday median, unchanged when test outcomes change",
+   "seconds": 0.1
+  },
+  "changing the outcomes of the last test period changes no gate and no forecast of an earlier test period": {
+   "ok": true,
+   "detail": "27 configurations, 24 gates unchanged",
+   "seconds": 11.7
+  },
+  "analysis end to end on dummy jobs: every output, nine decisions, manifest; a second run gives identical tables": {
+   "ok": true,
+   "detail": "18 test rows, 9 decisions, claims as D26b, 294 job files in the manifest; second run from the cache in 3.9 s, identical",
+   "seconds": 14.4
+  },
+  "incomplete or mixed job sets: no analysis (exit 2), s5_90 lists the open jobs; jobs of other code stop (exit 1)": {
+   "ok": true,
+   "detail": "missing tree job: exit 2 (analysis and s5_90, listed in completeness.json); missing Chronos piece: exit 2; other code: exit 1",
+   "seconds": 11.2
+  },
+  "re-run comparison: tolerance 0.5 % on tree-based panel RMSE, identical decisions, data and code": {
+   "ok": true,
+   "detail": "identical: reproduced; tree cell +0.6 %: not; +0.4 %: reproduced; deep line +5 %: reported only; flipped decision, other data or other code: not",
+   "seconds": 4.5
+  },
+  "the official analysis refuses while the data are locked and accepts no test option": {
+   "ok": true,
+   "detail": "official analysis refused while locked; test options refused without dummy archives",
+   "seconds": 4.0
+  }
+ }
+}
