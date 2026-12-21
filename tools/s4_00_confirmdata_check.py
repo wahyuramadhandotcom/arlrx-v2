@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import platform
 import sys
 import tempfile
@@ -179,12 +180,12 @@ def built(key, fn):
 
 
 # ------------------------------------------------------------------------------- checks
-@check("guard: load() refuses every confirmation dataset while prereg-v2 is absent, before opening a file")
+@check("guard: load() refuses every confirmation dataset while the data are locked, before opening a file")
 def _():
-    ok, reason = guard.confirmation_status()
-    assert not ok, f"guard is open ({reason}); this check is meant for the locked state"
+    state = guard.confirmation_status()[1]
     real = zipfile.ZipFile
     CD.zipfile.ZipFile = Trap
+    os.environ["ARLRX2_FORCE_LOCK"] = "1"                     # locked, also after the registration
     try:
         for name in CD.DATASETS:
             try:
@@ -194,13 +195,15 @@ def _():
             raise AssertionError(f"{name} was not refused")
     finally:
         CD.zipfile.ZipFile = real
-    return f"4 of 4 refused ({reason})"
+        os.environ.pop("ARLRX2_FORCE_LOCK", None)
+    return f"4 of 4 refused (repository state: {state})"
 
 
 @check("guard: build_*() refuses a path inside data/confirm/ before opening it")
 def _():
     real = zipfile.ZipFile
     CD.zipfile.ZipFile = Trap
+    os.environ["ARLRX2_FORCE_LOCK"] = "1"
     try:
         for fn, p in ((CD.build_dff, CONFIRM / "dff" / "wana_csv.zip"), (CD.build_irpd, CONFIRM / "irpd" / "irpd_v3.zip"),
                       (CD.build_spr, CONFIRM / "spr" / "data.zip")):
@@ -211,6 +214,7 @@ def _():
             raise AssertionError(f"{fn.__name__} was not refused")
     finally:
         CD.zipfile.ZipFile = real
+        os.environ.pop("ARLRX2_FORCE_LOCK", None)
     return "3 of 3 refused"
 
 
@@ -468,8 +472,10 @@ def main() -> int:
                             trace=traceback.format_exc(limit=4)))
             print(f"FAIL  {name}  {type(e).__name__}: {e}")
     RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    import subprocess
+    commit = subprocess.run(["git", "--no-optional-locks", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     RESULTS_FILE.write_text(json.dumps(dict(passed=n_ok, total=len(CHECKS), platform=platform.platform(),
-                                            python=platform.python_version(), checks=res), indent=1), encoding="utf-8")
+                                            python=platform.python_version(), commit=commit, checks=res), indent=1), encoding="utf-8")
     print(f"{n_ok} of {len(CHECKS)} checks passed -> {RESULTS_FILE.relative_to(ROOT)}")
     return 0 if n_ok == len(CHECKS) else 1
 

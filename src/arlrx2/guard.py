@@ -13,6 +13,7 @@ The guard passes only if
 """
 from __future__ import annotations
 
+import os
 import subprocess
 
 from .paths import ROOT
@@ -29,7 +30,11 @@ def _git(*args: str) -> subprocess.CompletedProcess:
 
 
 def confirmation_status() -> tuple[bool, str]:
-    """Return (unlocked, reason) without raising."""
+    """Return (unlocked, reason) without raising. The environment variable ARLRX2_FORCE_LOCK
+    keeps the data locked whatever the repository state; the code checks use it to test that
+    every loader refuses, also after the registration. It can only lock, never unlock."""
+    if os.environ.get("ARLRX2_FORCE_LOCK"):
+        return False, "locked on purpose for a code check (ARLRX2_FORCE_LOCK)"
     tag = _git("rev-parse", "--verify", "--quiet", f"refs/tags/{PREREG_TAG}^{{commit}}")
     if tag.returncode != 0:
         return False, f"tag {PREREG_TAG} does not exist"
