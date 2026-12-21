@@ -1,0 +1,159 @@
+{
+  "platform": "Windows-10-10.0.22621-SP0",
+  "python": "3.10.11",
+  "code": "52fe5f6f83e0",
+  "deep_code": "108f2c653da1",
+  "commit": "8ad8ad0",
+  "n_checks": 37,
+  "all_ok": true,
+  "checks": {
+    "closed day: input is the last open value of the same weekday": {
+      "ok": true,
+      "detail": ""
+    },
+    "open days are unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "frame: one row per series and period, mask 0 exactly on closed days": {
+      "ok": true,
+      "detail": ""
+    },
+    "frame: covariates are the panel's known covariates and the calendar": {
+      "ok": true,
+      "detail": ""
+    },
+    "test rows are those of the tree models, in the same order": {
+      "ok": true,
+      "detail": ""
+    },
+    "tide: changed outcomes from period t on leave the forecasts up to t unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "tide: same seed gives the same forecasts": {
+      "ok": true,
+      "detail": ""
+    },
+    "nhits: changed outcomes from period t on leave the forecasts up to t unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "nhits: same seed gives the same forecasts": {
+      "ok": true,
+      "detail": ""
+    },
+    "configuration choice and step count do not use test outcomes": {
+      "ok": true,
+      "detail": ""
+    },
+    "early stopping returns a step count": {
+      "ok": true,
+      "detail": "[200, 200]"
+    },
+    "the check before training (step 0) is never chosen as the step count": {
+      "ok": true,
+      "detail": ""
+    },
+    "per-window scaling: none for N-HiTS, robust for TiDE (D18)": {
+      "ok": true,
+      "detail": ""
+    },
+    "N-HiTS trains without divergence on a panel with a six-month gap": {
+      "ok": true,
+      "detail": "largest training loss 0.56"
+    },
+    "dff: recorded open periods enter unchanged, with mask 1": {
+      "ok": true,
+      "detail": ""
+    },
+    "dff: closed periods and periods without a record are masked (0) and filled; none before the series start": {
+      "ok": true,
+      "detail": "1 masked periods, 0 started periods without an earlier open value"
+    },
+    "dff: covariates are the panel's known covariates and the calendar; test rows are those of the tree models": {
+      "ok": true,
+      "detail": ""
+    },
+    "irpd: recorded open periods enter unchanged, with mask 1": {
+      "ok": true,
+      "detail": ""
+    },
+    "irpd: closed periods and periods without a record are masked (0) and filled; none before the series start": {
+      "ok": true,
+      "detail": "21 masked periods, 0 started periods without an earlier open value"
+    },
+    "irpd: covariates are the panel's known covariates and the calendar; test rows are those of the tree models": {
+      "ok": true,
+      "detail": ""
+    },
+    "spr: recorded open periods enter unchanged, with mask 1": {
+      "ok": true,
+      "detail": ""
+    },
+    "spr: closed periods and periods without a record are masked (0) and filled; none before the series start": {
+      "ok": true,
+      "detail": "96 masked periods, 1 started periods without an earlier open value"
+    },
+    "spr: covariates are the panel's known covariates and the calendar; test rows are those of the tree models": {
+      "ok": true,
+      "detail": ""
+    },
+    "models: LSTM on SPR only; N-HiTS, TiDE and Chronos on DFF, IRPD and SPR; no deep model on the pandemic origin": {
+      "ok": true,
+      "detail": ""
+    },
+    "weekly input lengths of the grid are 13 and 26 weeks": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: the context ends at t - 1 and has at most 256 periods": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: future covariates are those of period t": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: cross_learning is off and one step is forecast": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: all series below 50,000 windows, a fixed sample of 200 above": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: pretrained model loads and forecasts": {
+      "ok": true,
+      "detail": ""
+    },
+    "Chronos: a forecast does not depend on the other windows in its batch": {
+      "ok": true,
+      "detail": "6.0e-08"
+    },
+    "lstm: changed outcomes from period t on leave the forecasts up to t unchanged": {
+      "ok": true,
+      "detail": ""
+    },
+    "lstm: same seed gives the same forecasts": {
+      "ok": true,
+      "detail": ""
+    },
+    "lstm: configuration choice and step count do not use test outcomes": {
+      "ok": true,
+      "detail": ""
+    },
+    "lstm: no per-window scaling, grid of 28 or 56 days x 64 or 128 units, one-step forecasts": {
+      "ok": true,
+      "detail": ""
+    },
+    "lstm: runs on an SPR cell with its covariates and gives a finite forecast for every test row": {
+      "ok": true,
+      "detail": ""
+    },
+    "runner: smoke run on dummy DFF (TiDE), resumes without refitting, exit code 2 at the time limit, refuses the real data while they are locked": {
+      "ok": true,
+      "detail": "6 TiDE jobs; exit codes 0, 0, 2, 1"
+    }
+  }
+}

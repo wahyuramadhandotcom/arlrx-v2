@@ -1,0 +1,56 @@
+{
+ "platform": "Windows-10-10.0.22621-SP0",
+ "python": "3.10.11",
+ "fit_code": "fe66a54f2945",
+ "commit": "8ad8ad0",
+ "dirty": false,
+ "n_checks": 9,
+ "all_ok": true,
+ "checks": {
+  "origins: DFF 13/26 weeks, IRPD and SPR 42/84 days, same definition as splits.bounds; pandemic: primary only": {
+   "ok": true,
+   "detail": "dff 13/26, irpd 42/84, spr 42/84",
+   "seconds": 0.0
+  },
+  "primary split: the confirmation cell equals the cell of splits.make_cell": {
+   "ok": true,
+   "detail": "4 of 4 datasets",
+   "seconds": 0.1
+  },
+  "closed days are detected again with the training block of each split (IRPD, SPR)": {
+   "ok": true,
+   "detail": "IRPD, SPR re-detected per split; DFF none",
+   "seconds": 0.3
+  },
+  "every cell: training, validation and test rows partition the rows; no row after the test block": {
+   "ok": true,
+   "detail": "16 cells",
+   "seconds": 0.4
+  },
+  "job plan: every Stage 3 training, XGBoost, refit on the primary split only; B-noclosure where closures exist": {
+   "ok": true,
+   "detail": "dff 15, spr_pandemic 16, irpd 17, spr 17 (Stage 3 registry: 16 trainings)",
+   "seconds": 0.0
+  },
+  "every job of the plan runs on three cells (tiny grid) and returns finite validation and test forecasts": {
+   "ok": true,
+   "detail": "dff primary: 15 jobs; spr_pandemic primary: 16 jobs; irpd roll3: 16 jobs; test rows without a first-stage forecast: max 0",
+   "seconds": 38.2
+  },
+  "same job twice gives identical forecasts; changing the last test period changes no choice and no earlier forecast": {
+   "ok": true,
+   "detail": "4 jobs; forecasts of earlier test periods unchanged",
+   "seconds": 2.4
+  },
+  "runner: smoke run on dummy archives, resumes without refitting, exit code 2 at the time limit": {
+   "ok": true,
+   "detail": "87 jobs run, rerun finds 0 to run, time limit exit code 2",
+   "seconds": 42.6
+  },
+  "runner without --source refuses while the data are locked": {
+   "ok": true,
+   "detail": "refused (guard)",
+   "seconds": 2.1
+  }
+ }
+}

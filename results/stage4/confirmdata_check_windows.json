@@ -3,11 +3,12 @@
  "total": 16,
  "platform": "Windows-10-10.0.22621-SP0",
  "python": "3.10.11",
+ "commit": "8ad8ad0",
  "checks": [
   {
-   "check": "guard: load() refuses every confirmation dataset while prereg-v2 is absent, before opening a file",
+   "check": "guard: load() refuses every confirmation dataset while the data are locked, before opening a file",
    "passed": true,
-   "detail": "4 of 4 refused (tag prereg-v2 does not exist)"
+   "detail": "4 of 4 refused (repository state: tag prereg-v2 does not exist)"
   },
   {
    "check": "guard: build_*() refuses a path inside data/confirm/ before opening it",
