@@ -38,3 +38,6 @@ external/
 
 # Re-run records of co-authors are sent, not committed from their clones
 results/rerun_*/
+
+# Step 6d: intermediate analysis folder of the re-run test (its tables are copied to rerun_test/analysis/)
+results/pseudo6d/rerun_test/_analysis_work/

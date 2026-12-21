@@ -1,0 +1,237 @@
+{
+ "all_ok": true,
+ "passed": 9,
+ "total": 9,
+ "checks": {
+  "locked": {
+   "ok": true,
+   "detail": {
+    "guard": [
+     false,
+     "locked on purpose for a code check (ARLRX2_FORCE_LOCK)"
+    ],
+    "loader_refuses": true,
+    "audit_hook_stops_open": true
+   },
+   "seconds": 0.0
+  },
+  "code": {
+   "ok": true,
+   "detail": {
+    "codes": {
+     "fit": "fe66a54f2945",
+     "deep": "52fe5f6f83e0",
+     "eval": "1ae2581927c7"
+    }
+   },
+   "seconds": 0.9
+  },
+  "cut": {
+   "ok": true,
+   "detail": {
+    "m5": {
+     "cut": "2014-10-20",
+     "earliest_stage3_validation_start": "2014-10-20"
+    },
+    "favorita": {
+     "cut": "2016-03-29",
+     "earliest_stage3_validation_start": "2016-03-29"
+    },
+    "dff": {
+     "last_day": "2014-10-15"
+    },
+    "spr_pandemic": {
+     "last_day": "2014-04-21"
+    },
+    "irpd": {
+     "last_day": "2014-10-19"
+    },
+    "spr": {
+     "last_day": "2016-03-28"
+    }
+   },
+   "seconds": 0.3
+  },
+  "format": {
+   "ok": true,
+   "detail": {
+    "dff": {
+     "series": 70,
+     "periods": 189,
+     "split": {
+      "train": [
+       "2011-03-03",
+       "2013-09-05"
+      ],
+      "validation": [
+       "2013-09-12",
+       "2014-03-20"
+      ],
+      "test": [
+       "2014-03-27",
+       "2014-10-09"
+      ]
+     },
+     "counts": {
+      "0": {
+       "candidates": 70,
+       "qualified": 70,
+       "selected": 70
+      }
+     }
+    },
+    "spr_pandemic": {
+     "series": 20,
+     "periods": 468,
+     "split": {
+      "train": [
+       "2013-01-09",
+       "2013-12-17"
+      ],
+      "validation": [
+       "2013-12-18",
+       "2014-03-10"
+      ],
+      "test": [
+       "2014-03-11",
+       "2014-04-21"
+      ]
+     },
+     "counts": {
+      "5": {
+       "candidates": 3071,
+       "qualified": 1151,
+       "selected": 10
+      },
+      "16": {
+       "candidates": 2187,
+       "qualified": 842,
+       "selected": 10
+      }
+     }
+    },
+    "irpd": {
+     "series": 20,
+     "periods": 1353,
+     "split": {
+      "train": [
+       "2011-02-05",
+       "2013-09-08"
+      ],
+      "validation": [
+       "2013-09-09",
+       "2014-03-29"
+      ],
+      "test": [
+       "2014-03-30",
+       "2014-10-19"
+      ]
+     },
+     "counts": {
+      "0": {
+       "candidates": 2965,
+       "qualified": 631,
+       "selected": 20
+      }
+     }
+    },
+    "spr": {
+     "series": 20,
+     "periods": 1175,
+     "split": {
+      "train": [
+       "2013-01-09",
+       "2015-04-10"
+      ],
+      "validation": [
+       "2015-04-11",
+       "2015-10-03"
+      ],
+      "test": [
+       "2015-10-04",
+       "2016-03-28"
+      ]
+     },
+     "counts": {
+      "5": {
+       "candidates": 3071,
+       "qualified": 1404,
+       "selected": 10
+      },
+      "16": {
+       "candidates": 2187,
+       "qualified": 1010,
+       "selected": 10
+      }
+     }
+    },
+    "spr_pandemic_dates": {
+     "val_start": "2013-12-18",
+     "test_start": "2014-03-11",
+     "test_periods": 42
+    }
+   },
+   "seconds": 0.0
+  },
+  "rules": {
+   "ok": true,
+   "detail": {
+    "jobs": {
+     "dff": 71,
+     "spr_pandemic": 16,
+     "irpd": 81,
+     "spr": 81
+    }
+   },
+   "seconds": 0.0
+  },
+  "determinism": {
+   "ok": true,
+   "detail": {
+    "series": 20
+   },
+   "seconds": 14.0
+  },
+  "end_to_end": {
+   "ok": true,
+   "detail": {
+    "minutes": 1.1,
+    "tree_jobs": 249,
+    "rerun_incomplete_exit": 2,
+    "rerun_complete_exit": 0,
+    "reproduced": true,
+    "worst_tree_rel_diff_pct": 0.0
+   },
+   "seconds": 66.7
+  },
+  "code_after": {
+   "ok": true,
+   "detail": {
+    "codes": {
+     "fit": "fe66a54f2945",
+     "deep": "52fe5f6f83e0",
+     "eval": "1ae2581927c7"
+    }
+   },
+   "seconds": 1.1
+  },
+  "untouched": {
+   "ok": true,
+   "detail": {
+    "files": 8
+   },
+   "seconds": 0.2
+  }
+ },
+ "end_to_end_resumed_from_earlier_steps": true,
+ "commit": "b67171a",
+ "pseudo6d_committed": false,
+ "codes": {
+  "fit": "fe66a54f2945",
+  "deep": "52fe5f6f83e0",
+  "eval": "1ae2581927c7"
+ },
+ "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+ "python": "3.10.12",
+ "time": "2026-12-21 09:01:56"
+}
