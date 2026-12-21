@@ -7,7 +7,9 @@
 3. code checks of the builders and the tree runner, if not yet valid for this code here;
 4. tree jobs (tools/s5_10_confirm_run.py), main environment;
 5. deep-learning checks (tools/s5_31_dl_check.py), if not yet valid, and the deep-learning
-   comparators (tools/s5_30_dl_run.py), environment .venv-dl.
+   comparators (tools/s5_30_dl_run.py), environment .venv-dl;
+6. analysis checks (tools/s5_21_analysis_check.py), if not yet valid, and the registered
+   analysis (tools/s5_20_confirm_analyse.py, results/confirm/analysis), main environment (D26).
 Every step can be stopped and the driver started again; finished jobs are kept. The optional
 number of hours limits this session; the remaining time is passed on from step to step.
 """
@@ -69,6 +71,14 @@ def main() -> int:
     if r:
         return 1
     print(f"\nAll confirmation jobs are done ({(time.time() - T0) / 3600:.2f} h in this session).")
+    if run(PY, "tools/s5_20_confirm_analyse.py", "--check-ok"):
+        if run(PY, "tools/s5_21_analysis_check.py"):
+            print("stopped: an analysis check failed; see results/confirm/analysis_check_*.json")
+            return 1
+    if run(PY, "tools/s5_20_confirm_analyse.py"):
+        print("stopped: the analysis did not finish")
+        return 1
+    print("\nRegistered analysis written to results/confirm/analysis (report.md).")
     return 0
 
 

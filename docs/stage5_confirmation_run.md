@@ -4,7 +4,7 @@ Decision D25. Code: `src/arlrx2/confirm.py`, `src/arlrx2/confirm_deep.py`,
 `tools/s5_10_confirm_run.py` (trees), `tools/s5_30_dl_run.py` (deep learning), driver
 `tools/s5_run_confirm.py`, started by `tools/s5_run_confirm.bat`. Checks on dummy archives:
 `tools/s5_00_confirm_check.py` (main environment), `tools/s5_31_dl_check.py` (`.venv-dl`).
-The analysis of the hypotheses and the comparison of a re-run follow in step 6c.
+The analysis of the hypotheses and the comparison of a re-run (step 6c, D26): `docs/stage5_analysis.md`.
 
 ## 1. How to run (reference machine, after `prereg-v2`)
 
@@ -20,7 +20,9 @@ The driver stops at once while the data are locked (tag `prereg-v2` missing, or 
    `results/confirm/confirm_check_windows.json`);
 3. fits the tree jobs (`results/confirm/trees/`);
 4. runs the deep-learning checks if needed (`results/confirm/dl_check_windows.json`) and the
-   deep-learning comparators (`results/confirm/deep/`).
+   deep-learning comparators (`results/confirm/deep/`);
+5. runs the analysis checks if needed (`results/confirm/analysis_check_windows.json`) and the
+   registered analysis (`results/confirm/analysis/`, D26).
 A stopped run loses at most the running job. Jobs of another code version stop the run, so
 results of two code versions are never mixed. No accuracy is printed at any step.
 
