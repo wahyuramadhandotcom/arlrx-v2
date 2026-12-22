@@ -1,12 +1,12 @@
 {
  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
  "python": "3.10.12",
- "eval_code": "1ae2581927c7",
+ "eval_code": "83807969a46d",
  "fit_code": "fe66a54f2945",
  "deep_code": "52fe5f6f83e0",
- "commit": "f9d22e7",
+ "commit": "f344194",
  "dirty": true,
- "n_checks": 15,
+ "n_checks": 16,
  "all_ok": true,
  "checks": {
   "registered settings; H1-H3 comparators; series weights shared by splits with different numbers of blocks": {
@@ -17,11 +17,16 @@
   "paired statistic equals the Stage 3 statistic when every ratio is defined (points, replicates, harmed series)": {
    "ok": true,
    "detail": "dff primary; irpd roll3; spr primary: points and replicates equal those of ablation_eval",
-   "seconds": 4.1
+   "seconds": 4.2
   },
   "statistic recomputed independently from the outcomes (original scale, clipping, planned closures)": {
    "ok": true,
    "detail": "S-direct against full: 2.455 % by both routes",
+   "seconds": 1.3
+  },
+  "complementary metrics (MAE ratios, mean error, relative bias) recomputed independently from the outcomes (D29)": {
+   "ok": true,
+   "detail": "S-direct against full by MAE 2.126 % (geometric mean of series MAE ratios) by both routes; relative bias -92.17 %",
    "seconds": 1.1
   },
   "a series with zero error under one forecast is left out on both sides and counted; empty replicates count against": {
@@ -37,7 +42,7 @@
   "Holm-adjusted p values equal those of statsmodels": {
    "ok": true,
    "detail": "200 random sets of nine p values: identical to statsmodels",
-   "seconds": 7.1
+   "seconds": 8.5
   },
   "decision rule on constructed effects: superiority (H1, H2), non-inferiority at 0.5 % (H3), Holm, incomplete sets": {
    "ok": true,
@@ -47,12 +52,12 @@
   "forecasts follow the confirmation plan (B-noclosure own job on IRPD and SPR, no ETS on DFF, earlier rule row)": {
    "ok": true,
    "detail": "dff 26, irpd 27, spr 27, spr_pandemic 27 configurations; B-noclosure equals the full model only on DFF; no B-ets on DFF",
-   "seconds": 3.6
+   "seconds": 4.4
   },
   "reference lines: ETS except DFF, refit on primary splits, deep-learning lines where registered": {
    "ok": true,
    "detail": "lines per dataset and split as registered (deep models on the primary split of DFF, IRPD, SPR; LSTM on SPR)",
-   "seconds": 6.1
+   "seconds": 6.4
   },
   "seasonal naive: DFF 52 weeks earlier; daily series x day-of-week median on training + validation only": {
    "ok": true,
@@ -62,27 +67,28 @@
   "changing the outcomes of the last test period changes no gate and no forecast of an earlier test period": {
    "ok": true,
    "detail": "27 configurations, 24 gates unchanged",
-   "seconds": 1.8
+   "seconds": 2.0
   },
   "analysis end to end on dummy jobs: every output, nine decisions, manifest; a second run gives identical tables": {
    "ok": true,
-   "detail": "18 test rows, 9 decisions, claims as D26b, 294 job files in the manifest; second run from the cache in 3.7 s, identical",
-   "seconds": 25.6
+   "detail": "18 test rows, 9 decisions, claims as D26b, 294 job files in the manifest; second run from the cache in 3.9 s, identical",
+   "seconds": 20.6
   },
   "incomplete or mixed job sets: no analysis (exit 2), s5_90 lists the open jobs; jobs of other code stop (exit 1)": {
    "ok": true,
    "detail": "missing tree job: exit 2 (analysis and s5_90, listed in completeness.json); missing Chronos piece: exit 2; other code: exit 1",
-   "seconds": 8.9
+   "seconds": 9.2
   },
   "re-run comparison: tolerance 0.5 % on tree-based panel RMSE, identical decisions, data and code": {
    "ok": true,
    "detail": "identical: reproduced; tree cell +0.6 %: not; +0.4 %: reproduced; deep line +5 %: reported only; flipped decision, other data or other code: not",
-   "seconds": 4.5
+   "seconds": 4.8
   },
   "the official analysis refuses while the data are locked and accepts no test option": {
    "ok": true,
    "detail": "official analysis refused while locked; test options refused without dummy archives",
-   "seconds": 3.3
+   "seconds": 3.1
   }
- }
+ },
+ "note": "run in four parts (checks 1-12, 13, 14, 15-16) with the script unchanged, because the Linux test machine stops processes after three minutes; uncommitted working tree (D29)"
 }

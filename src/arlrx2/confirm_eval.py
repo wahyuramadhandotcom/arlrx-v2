@@ -10,7 +10,12 @@ Stage 3 (`ablation_eval.gate_weights`, unchanged). Differences from the Stage 3 
   * seasonal naive: DFF the value 52 weeks earlier; IRPD and SPR the median of series x day of
     week on training + validation (these datasets have no promotion key); a missing value is
     replaced by the series median, then by the panel median, both on training + validation;
-  * every comparison of two forecasts is paired series by series (`paired`).
+  * every comparison of two forecasts is paired series by series (`paired`);
+  * complementary metrics, secondary and descriptive (D29): the same comparisons by mean
+    absolute error (mean over series of log(MAE_a / MAE_b), i.e. the log ratio of the geometric
+    means of the series MASE, and the ratio of panel MAE), and the bias of every forecast
+    (mean error = mean of forecast minus outcome, and relative bias = sum of forecast minus
+    outcome over the sum of outcomes, in %), on the original scale with the outcome rules below.
 
 Outcome of a forecast: as in Stage 3 (`ablation_eval.final`): clipped at 0, planned closures
 set to 0, original scale, all test rows of the cell.
@@ -92,6 +97,31 @@ def configurations() -> Dict[str, Dict]:
 
 def pct(x) -> float:
     return float((np.exp(x) - 1) * 100)
+
+
+def abs_cells(cell: Cell, pred, rows: Optional[np.ndarray] = None) -> np.ndarray:
+    """Absolute error summed by series x block (U x B), as `ablation_eval.sse_cells` for squares."""
+    t, u = cell.t[cell.te], cell.u[cell.te]
+    e = np.abs(cell.inverse(cell.y[cell.te]) - E.final(cell, pred))
+    b = (t - cell.panel.i_test) // cell.block
+    U, B = cell.panel.shape[1], int(b.max()) + 1
+    w = e if rows is None else np.where(rows, e, 0.0)
+    return np.bincount(u * B + b, w, minlength=U * B).reshape(U, B)
+
+
+def bias(cell: Cell, pred, rows: Optional[np.ndarray] = None) -> Dict[str, float]:
+    """Mean error (forecast minus outcome; positive = over-forecast) and relative bias in %."""
+    y, f = cell.inverse(cell.y[cell.te]), E.final(cell, pred)
+    m = np.ones(len(y), bool) if rows is None else rows
+    d, tot = (f - y)[m], float(np.sum(y[m]))
+    return dict(mean_error=float(d.mean()) if len(d) else np.nan, rel_bias_pct=float(100 * d.sum() / tot) if tot > 0 else np.nan)
+
+
+def mae_pair(Aa, Ab, N, wu, wb) -> Dict:
+    """a against b by absolute error: `paired` on absolute-error sums returns half the log
+    ratio, so the statistics are doubled (log MAE ratio per series and of the panel)."""
+    r = paired(Aa, Ab, N, wu, wb)
+    return dict(geo=2 * r["geo"], panel=2 * r["panel"], geo_r=2 * r["geo_r"], panel_r=2 * r["panel_r"])
 
 
 # ----------------------------------------------------------------------- forecasts
@@ -226,6 +256,7 @@ def evaluate_cell(cell: Cell, fc: Mapping[str, tuple], lines: Mapping[str, tuple
     wu, wb = E.draws(*N.shape, n_boot=n_boot, seed=seed)
     n_te = int(cell.te.sum())
     SSE = {n: E.sse_cells(cell, f) for n, (f, _) in fc.items()}
+    ABS = {n: abs_cells(cell, f) for n, (f, _) in fc.items()}
     key = dict(dataset=cell.name, split=cell.split)
     cells, reps = [], {}
     for n, (f, own) in fc.items():
@@ -235,12 +266,15 @@ def evaluate_cell(cell: Cell, fc: Mapping[str, tuple], lines: Mapping[str, tuple
             lq = np.log(q)
         h = (N.sum(1) > 0) & np.isfinite(q)
         g = h & np.isfinite(lq)
+        ra = mae_pair(ABS[n], ABS[REFERENCE], N, wu, wb)
         cells.append(dict(**key, config=n, panel_rmse=float(np.sqrt(SSE[n].sum() / N.sum())), log_panel_ratio=r["panel"],
                           panel_vs_full_pct=pct(r["panel"]), panel_lo=_lim(r["panel_r"])[0], panel_hi=_lim(r["panel_r"])[1],
                           log_ratio=r["geo"], geo_vs_full_pct=pct(r["geo"]), geo_lo=_lim(r["geo_r"])[0], geo_hi=_lim(r["geo_r"])[1],
                           n_series=r["n_series"], n_undefined=r["n_undefined"], n_harmed=int((q[h] > HARM).sum()),
                           worst_vs_own_s1_pct=float((q[h].max() - 1) * 100) if h.any() else np.nan,
-                          geo_vs_own_s1_pct=pct(lq[g].mean()) if g.any() else np.nan))
+                          geo_vs_own_s1_pct=pct(lq[g].mean()) if g.any() else np.nan,
+                          mae_geo_vs_full_pct=pct(ra["geo"]), mae_geo_lo=_lim(ra["geo_r"])[0], mae_geo_hi=_lim(ra["geo_r"])[1],
+                          mae_panel_vs_full_pct=pct(ra["panel"]), **bias(cell, f)))
         reps[n] = (r["panel_r"].astype(np.float32), r["geo_r"].astype(np.float32))
 
     src = {n: (None, f) for n, (f, _) in fc.items()}
@@ -264,11 +298,16 @@ def evaluate_cell(cell: Cell, fc: Mapping[str, tuple], lines: Mapping[str, tuple
         for rn in refs:
             Er = E.sse_cells(cell, fc[rn][0], m)
             r = paired(Er, Ec, Nm, wu, wb)
+            ra = mae_pair(abs_cells(cell, fc[rn][0], m), abs_cells(cell, p, m), Nm, wu, wb)
+            bc, br = bias(cell, p, m), bias(cell, fc[rn][0], m)
             comp.append(dict(**key, comparator=name, reference=REF_LABEL[rn], rows_covered=float(m.mean()), n_series=r["n_series"],
                              n_undefined=r["n_undefined"], comparator_panel_rmse=float(np.sqrt(Ec.sum() / Nm.sum())),
                              reference_panel_rmse=float(np.sqrt(Er.sum() / Nm.sum())), ref_vs_it_panel_pct=pct(r["panel"]),
                              panel_lo=_lim(r["panel_r"])[0], panel_hi=_lim(r["panel_r"])[1], ref_vs_it_geo_pct=pct(r["geo"]),
-                             geo_lo=_lim(r["geo_r"])[0], geo_hi=_lim(r["geo_r"])[1], n_ref_better=r["n_better"]))
+                             geo_lo=_lim(r["geo_r"])[0], geo_hi=_lim(r["geo_r"])[1], n_ref_better=r["n_better"],
+                             ref_vs_it_mae_geo_pct=pct(ra["geo"]), mae_geo_lo=_lim(ra["geo_r"])[0], mae_geo_hi=_lim(ra["geo_r"])[1],
+                             ref_vs_it_mae_panel_pct=pct(ra["panel"]), comparator_rel_bias_pct=bc["rel_bias_pct"],
+                             reference_rel_bias_pct=br["rel_bias_pct"]))
 
     pairs = []
     for a, b in SECONDARY_PAIRS:
@@ -429,6 +468,7 @@ def deep_status(root: Path) -> Dict:
     return out
 
 
-__all__ = ["ALPHA", "HYPOTHESES", "N_BOOT", "NI_MARGIN", "PRIMARY", "SECONDARY", "SEED_BOOT", "cell_forecasts", "claim", "configurations", "conservative",
+__all__ = ["ALPHA", "HYPOTHESES", "N_BOOT", "NI_MARGIN", "PRIMARY", "SECONDARY", "SEED_BOOT", "abs_cells", "bias", "cell_forecasts", "claim",
+           "configurations", "conservative", "mae_pair",
            "deep_lines", "deep_status", "evaluate_cell", "factor_table", "holm", "paired", "reference_lines", "seasonal_naive",
            "tests", "tests_by_split", "tree_status", "upper_limit"]

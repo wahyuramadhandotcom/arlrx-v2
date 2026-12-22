@@ -171,6 +171,36 @@ def main() -> int:
         return f"S-direct against full: {CE.pct(res.loc['S-direct', 'log_ratio']):.3f} % by both routes"
     check("statistic recomputed independently from the outcomes (original scale, clipping, planned closures)", independent)
 
+    def complementary():
+        c, fc, _ = cell_fc("irpd", "primary")
+        n_te = int(c.te.sum())
+        res = CE.evaluate_cell(c, fc, {"LightGBM, same inputs": (np.arange(n_te), fc["S-direct"][0], ("full",))}, n_boot=50)
+        cl, cp = res["cells"].set_index("config"), res["comparators"].set_index("comparator")
+        te = c.te
+        y, t, u = np.expm1(c.y[te]), c.t[te], c.u[te]
+
+        def fin(f):
+            return np.where(c.panel.planned[t, u], 0.0, np.expm1(np.maximum(f, 0.0)))
+        pf, pd_ = fin(fc["full"][0]), fin(fc["S-direct"][0])
+        mf, md = (pd.Series(np.abs(y - x)).groupby(u).mean() for x in (pf, pd_))
+        ok = (mf > 0) & (md > 0)
+        geo = np.mean(np.log(md[ok] / mf[ok]))
+        lg = lambda v: np.log1p(v / 100)                                  # noqa: E731
+        assert abs(lg(cl.loc["S-direct", "mae_geo_vs_full_pct"]) - geo) < 1e-10
+        assert abs(lg(cl.loc["S-direct", "mae_panel_vs_full_pct"]) - np.log(np.abs(y - pd_).sum() / np.abs(y - pf).sum())) < 1e-10
+        assert abs(cl.loc["S-direct", "mean_error"] - (pd_ - y).mean()) < 1e-9
+        assert abs(cl.loc["S-direct", "rel_bias_pct"] - 100 * (pd_ - y).sum() / y.sum()) < 1e-9
+        assert abs(cl.loc["full", "mae_geo_vs_full_pct"]) < 1e-12 and abs(cl.loc["full", "rel_bias_pct"] - 100 * (pf - y).sum() / y.sum()) < 1e-9
+        r = cp.loc["LightGBM, same inputs"]
+        assert abs(lg(r["ref_vs_it_mae_geo_pct"]) + geo) < 1e-10                  # full against the line: sign reversed
+        assert abs(r["comparator_rel_bias_pct"] - cl.loc["S-direct", "rel_bias_pct"]) < 1e-9
+        assert abs(r["reference_rel_bias_pct"] - cl.loc["full", "rel_bias_pct"]) < 1e-9
+        assert np.isfinite(cl[["mae_geo_lo", "mae_geo_hi"]].to_numpy()).all() and (cl.mae_geo_lo <= cl.mae_geo_hi).all()
+        return (f"S-direct against full by MAE {CE.pct(geo):.3f} % (geometric mean of series MAE ratios) by both routes; "
+                f"relative bias {cl.loc['S-direct', 'rel_bias_pct']:.2f} %")
+    check("complementary metrics (MAE ratios, mean error, relative bias) recomputed independently from the outcomes (D29)",
+          complementary)
+
     def undefined():
         c, fc, _ = cell_fc("irpd", "roll0")
         N = E.counts(c)

@@ -54,6 +54,11 @@ datasets and reported per dataset; on none, it is not supported (`claims` in `de
   model against B-linear, B-structural, B-ets, B-nodiscount, B-frozen, LightGBM; adaptive first
   stage alone against the published linear and structural first stages and ETS.
 - `factorial.csv`, `gates.csv`, `hypotheses_by_split.csv`.
+- **Complementary metrics (D29), in `cells.csv` and `comparators.csv`:** the same comparisons by
+  mean absolute error (`mae_geo_*`: geometric mean of the series MAE ratios, i.e. of the series
+  MASE, with a two-sided 95 % interval; `mae_panel_*`: ratio of panel MAE) and the bias of every
+  forecast (`mean_error` = mean of forecast minus outcome, `rel_bias_pct` = sum of forecast minus
+  outcome over the sum of outcomes, %). Secondary and descriptive; no test.
 
 **Seasonal naive on the confirmation data.** DFF: the value 52 weeks earlier. IRPD and SPR:
 median of series x day of week on training + validation (no promotion key exists). A missing
@@ -96,3 +101,5 @@ forecasts follow the confirmation plan; reference lines per dataset and split; s
 no change of gates or earlier forecasts when the last test outcomes change; analysis end to
 end (all outputs, nine decisions, identical second run); incomplete and mixed job sets; the
 re-run tolerance; the guard. Linux test machine: 15 of 15 (`results/confirm/analysis_check_linux.json`).
+Since D29 also the complementary metrics recomputed independently from the outcomes: 16 of 16 on the
+Linux test machine (run in four parts, the script unchanged; the record says so).

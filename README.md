@@ -4,7 +4,7 @@ Working title: *Adaptive first stages for residual hybrid demand forecasting: ev
 pharmaceutical and retail data* (D23). This repository is Study 2 of the paper; Study 1 is the
 earlier pre-registered study in the repository `signal-aware-gating` (D20).
 
-- **Status:** Stage 2 complete (`docs/stage2_design.md`). Stage 3 ablation complete, design frozen (D16, `docs/stage3_ablation.md`); deep-learning comparators complete (D17 to D19); next, Stage 4 (prereg-v2). Private until the pre-registration
+- **Status:** Stage 2 complete (`docs/stage2_design.md`). Stage 3 ablation complete, design frozen (D16, `docs/stage3_ablation.md`); deep-learning comparators complete (D17 to D19). Stage 4: confirmation builders, runner and analysis written and checked (D24 to D26a), whole chain run on a pseudo-split of the development data (D27, D27a), pre-registration drafted (D28); next, the tag `prereg-v2`. Private until the pre-registration
   `prereg/PREREGISTRATION.md` is frozen at the git tag `prereg-v2` and archived.
 - **Design:** components are developed on four development datasets (PharmaSales,
   Rossmann, M5, Favorita); the frozen design is then tested once on confirmation datasets

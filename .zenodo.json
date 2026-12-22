@@ -1,0 +1,86 @@
+{
+  "upload_type": "software",
+  "title": "AR-LRX v2: pre-registration (prereg-v2), analysis code and development records",
+  "description": "<p>Pre-registration of a confirmatory study of residual hybrid demand forecasting with an adaptive first stage, together with the analysis code and the records of the development stage. The plan in prereg/PREREGISTRATION.md was fixed at the git tag prereg-v2, before any confirmation dataset (Dominick's Analgesics, IRPD v3, SPR) was opened; the code keeps those data locked until the tag. The earlier pre-registered study is archived as doi:10.5281/zenodo.25109070 (registration) and doi:10.5281/zenodo.25171726 (results). Datasets are not redistributed.</p>",
+  "creators": [
+    {
+      "name": "Ramadhan, Wahyu",
+      "affiliation": "Department of Information Technology, Universitas Islam Negeri Mataram, Mataram, Indonesia",
+      "orcid": "0000-0002-9764-6128"
+    },
+    {
+      "name": "Haeruddin",
+      "affiliation": "Department of Information Technology, Faculty of Computer Science, Universitas Internasional Batam, Batam, Indonesia",
+      "orcid": "0000-0003-0377-2244"
+    },
+    {
+      "name": "Idham",
+      "affiliation": "Department of Information Systems and Technology, Universitas Muhammadiyah Mataram, Mataram, Indonesia",
+      "orcid": "0009-0007-4751-2045"
+    },
+    {
+      "name": "Jamaluddin",
+      "affiliation": "Department of Informatics Education, Universitas Hamzanwadi, Selong, Indonesia",
+      "orcid": "0000-0001-9826-2591"
+    },
+    {
+      "name": "Qososyi, Sayidina Ahmadal",
+      "affiliation": "Data and Research Division, Bimajaya, Mataram, Indonesia",
+      "orcid": "0009-0009-4276-3034"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "demand forecasting",
+    "residual hybrid",
+    "pre-registration",
+    "adaptive first stage",
+    "LightGBM",
+    "pharmaceutical demand",
+    "retail demand"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25109070",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25171726",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.17632/w6zjtdjk9m.3",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.17632/48xv8626yv.1",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.22266/ijies2026.1130.54",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.18280/isi.310117",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/wahyuramadhandotcom/signal-aware-gating/tree/results-v1",
+      "relation": "requires",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/wahyuramadhandotcom/arlrx-code/tree/v1.0-dissertation-code",
+      "relation": "requires",
+      "scheme": "url"
+    }
+  ]
+}
