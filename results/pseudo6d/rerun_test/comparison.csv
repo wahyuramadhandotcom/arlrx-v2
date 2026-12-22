@@ -1,0 +1,571 @@
+table,item,reference,rerun,ok,dataset,estimate_reference_pct,estimate_rerun_pct,p_holm_reference,p_holm_rerun,split,rel_diff_pct,judged
+settings,fit_code,fe66a54f2945,fe66a54f2945,True,,,,,,,,
+settings,deep_code,52fe5f6f83e0,52fe5f6f83e0,True,,,,,,,,
+settings,eval_code,1ae2581927c7,1ae2581927c7,True,,,,,,,,
+settings,n_boot,2000,2000,True,,,,,,,,
+settings,seed,20261221,20261221,True,,,,,,,,
+settings,complete,True,True,True,,,,,,,,
+data,"cells_info.csv (dates, rows, series of every cell)",,,True,,,,,,,,
+data,"datasets.json (selected series, selection counts, covariates)",,,True,,,,,,,,
+decision,H1,False,False,True,dff,0.407674,0.407674,1.0,1.0,,,
+decision,H1,False,False,True,irpd,-0.526935,-0.526935,0.2805,0.2805,,,
+decision,H1,True,True,True,spr,-1.639436,-1.639436,0.0,0.0,,,
+decision,H2,False,False,True,dff,2.868564,2.868564,1.0,1.0,,,
+decision,H2,True,True,True,irpd,-1.093984,-1.093984,0.0075,0.0075,,,
+decision,H2,True,True,True,spr,-1.997725,-1.997725,0.0,0.0,,,
+decision,H3,True,True,True,dff,-0.403925,-0.403925,0.008,0.008,,,
+decision,H3,True,True,True,irpd,-0.150389,-0.150389,0.0,0.0,,,
+decision,H3,True,True,True,spr,-0.113611,-0.113611,0.0,0.0,,,
+cells,full,501.676147,501.676147,True,dff,,,,,primary,0.0,True
+cells,A-ungated,508.273612,508.273612,True,dff,,,,,primary,0.0,True
+cells,A-panel,506.363112,506.363112,True,dff,,,,,primary,0.0,True
+cells,A-scalar,505.480908,505.480908,True,dff,,,,,primary,0.0,True
+cells,A-sa_main,564.698662,564.698662,True,dff,,,,,primary,0.0,True
+cells,A-no_pool,510.163235,510.163235,True,dff,,,,,primary,0.0,True
+cells,A-online,500.862717,500.862717,True,dff,,,,,primary,0.0,True
+cells,B-linear,480.844507,480.844507,True,dff,,,,,primary,0.0,True
+cells,B-structural,676.091816,676.091816,True,dff,,,,,primary,0.0,True
+cells,B-nodiscount,497.518487,497.518487,True,dff,,,,,primary,0.0,True
+cells,B-equal,518.272664,518.272664,True,dff,,,,,primary,0.0,True
+cells,B-frozen,515.536123,515.536123,True,dff,,,,,primary,0.0,True
+cells,B-noclosure,501.676147,501.676147,True,dff,,,,,primary,0.0,True
+cells,C-xgboost,503.209039,503.209039,True,dff,,,,,primary,0.0,True
+cells,C-v1features,562.885901,562.885901,True,dff,,,,,primary,0.0,True
+cells,C-noS1feature,501.18161,501.18161,True,dff,,,,,primary,0.0,True
+cells,C-oneseed,500.458698,500.458698,True,dff,,,,,primary,0.0,True
+cells,S-stage1only,564.698662,564.698662,True,dff,,,,,primary,0.0,True
+cells,S-feature,510.127877,510.127877,True,dff,,,,,primary,0.0,True
+cells,S-direct,504.736905,504.736905,True,dff,,,,,primary,0.0,True
+cells,F000,562.122745,562.122745,True,dff,,,,,primary,0.0,True
+cells,F001,487.61968,487.61968,True,dff,,,,,primary,0.0,True
+cells,F010,555.132759,555.132759,True,dff,,,,,primary,0.0,True
+cells,F100,563.187324,563.187324,True,dff,,,,,primary,0.0,True
+cells,F110,562.476236,562.476236,True,dff,,,,,primary,0.0,True
+cells,F000-sa_main,568.001186,568.001186,True,dff,,,,,primary,0.0,True
+cells,full,454.823932,454.823932,True,dff,,,,,roll0,0.0,True
+cells,A-ungated,465.429451,465.429451,True,dff,,,,,roll0,0.0,True
+cells,A-panel,467.887591,467.887591,True,dff,,,,,roll0,0.0,True
+cells,A-scalar,458.558786,458.558786,True,dff,,,,,roll0,0.0,True
+cells,A-sa_main,522.813187,522.813187,True,dff,,,,,roll0,0.0,True
+cells,A-no_pool,455.111777,455.111777,True,dff,,,,,roll0,0.0,True
+cells,A-online,453.704206,453.704206,True,dff,,,,,roll0,0.0,True
+cells,B-linear,459.897871,459.897871,True,dff,,,,,roll0,0.0,True
+cells,B-structural,627.292931,627.292931,True,dff,,,,,roll0,0.0,True
+cells,B-nodiscount,456.199707,456.199707,True,dff,,,,,roll0,0.0,True
+cells,B-equal,457.79193,457.79193,True,dff,,,,,roll0,0.0,True
+cells,B-frozen,455.783406,455.783406,True,dff,,,,,roll0,0.0,True
+cells,B-noclosure,454.823932,454.823932,True,dff,,,,,roll0,0.0,True
+cells,C-xgboost,454.565041,454.565041,True,dff,,,,,roll0,0.0,True
+cells,C-v1features,530.917967,530.917967,True,dff,,,,,roll0,0.0,True
+cells,C-noS1feature,453.398559,453.398559,True,dff,,,,,roll0,0.0,True
+cells,C-oneseed,457.929401,457.929401,True,dff,,,,,roll0,0.0,True
+cells,S-stage1only,522.813187,522.813187,True,dff,,,,,roll0,0.0,True
+cells,S-feature,460.600101,460.600101,True,dff,,,,,roll0,0.0,True
+cells,S-direct,457.974182,457.974182,True,dff,,,,,roll0,0.0,True
+cells,F000,548.003518,548.003518,True,dff,,,,,roll0,0.0,True
+cells,F001,468.140192,468.140192,True,dff,,,,,roll0,0.0,True
+cells,F010,525.852108,525.852108,True,dff,,,,,roll0,0.0,True
+cells,F100,543.83002,543.83002,True,dff,,,,,roll0,0.0,True
+cells,F110,531.423207,531.423207,True,dff,,,,,roll0,0.0,True
+cells,F000-sa_main,545.467987,545.467987,True,dff,,,,,roll0,0.0,True
+cells,full,486.854228,486.854228,True,dff,,,,,roll1,0.0,True
+cells,A-ungated,499.901162,499.901162,True,dff,,,,,roll1,0.0,True
+cells,A-panel,494.123745,494.123745,True,dff,,,,,roll1,0.0,True
+cells,A-scalar,489.516813,489.516813,True,dff,,,,,roll1,0.0,True
+cells,A-sa_main,573.294021,573.294021,True,dff,,,,,roll1,0.0,True
+cells,A-no_pool,501.247863,501.247863,True,dff,,,,,roll1,0.0,True
+cells,A-online,487.532767,487.532767,True,dff,,,,,roll1,0.0,True
+cells,B-linear,462.502395,462.502395,True,dff,,,,,roll1,0.0,True
+cells,B-structural,631.922772,631.922772,True,dff,,,,,roll1,0.0,True
+cells,B-nodiscount,482.526721,482.526721,True,dff,,,,,roll1,0.0,True
+cells,B-equal,499.766548,499.766548,True,dff,,,,,roll1,0.0,True
+cells,B-frozen,493.420951,493.420951,True,dff,,,,,roll1,0.0,True
+cells,B-noclosure,486.854228,486.854228,True,dff,,,,,roll1,0.0,True
+cells,C-xgboost,479.557864,479.557864,True,dff,,,,,roll1,0.0,True
+cells,C-v1features,548.447658,548.447658,True,dff,,,,,roll1,0.0,True
+cells,C-noS1feature,487.094202,487.094202,True,dff,,,,,roll1,0.0,True
+cells,C-oneseed,493.717945,493.717945,True,dff,,,,,roll1,0.0,True
+cells,S-stage1only,573.294021,573.294021,True,dff,,,,,roll1,0.0,True
+cells,S-feature,501.648072,501.648072,True,dff,,,,,roll1,0.0,True
+cells,S-direct,497.171966,497.171966,True,dff,,,,,roll1,0.0,True
+cells,F000,544.161052,544.161052,True,dff,,,,,roll1,0.0,True
+cells,F001,465.246677,465.246677,True,dff,,,,,roll1,0.0,True
+cells,F010,544.762585,544.762585,True,dff,,,,,roll1,0.0,True
+cells,F100,550.484581,550.484581,True,dff,,,,,roll1,0.0,True
+cells,F110,544.563383,544.563383,True,dff,,,,,roll1,0.0,True
+cells,F000-sa_main,567.704816,567.704816,True,dff,,,,,roll1,0.0,True
+cells,full,542.783853,542.783853,True,dff,,,,,roll2,0.0,True
+cells,A-ungated,550.018837,550.018837,True,dff,,,,,roll2,0.0,True
+cells,A-panel,547.822453,547.822453,True,dff,,,,,roll2,0.0,True
+cells,A-scalar,546.838447,546.838447,True,dff,,,,,roll2,0.0,True
+cells,A-sa_main,594.245089,594.245089,True,dff,,,,,roll2,0.0,True
+cells,A-no_pool,546.285352,546.285352,True,dff,,,,,roll2,0.0,True
+cells,A-online,542.86638,542.86638,True,dff,,,,,roll2,0.0,True
+cells,B-linear,535.580289,535.580289,True,dff,,,,,roll2,0.0,True
+cells,B-structural,621.787709,621.787709,True,dff,,,,,roll2,0.0,True
+cells,B-nodiscount,539.466106,539.466106,True,dff,,,,,roll2,0.0,True
+cells,B-equal,556.67152,556.67152,True,dff,,,,,roll2,0.0,True
+cells,B-frozen,546.889749,546.889749,True,dff,,,,,roll2,0.0,True
+cells,B-noclosure,542.783853,542.783853,True,dff,,,,,roll2,0.0,True
+cells,C-xgboost,540.820252,540.820252,True,dff,,,,,roll2,0.0,True
+cells,C-v1features,602.719021,602.719021,True,dff,,,,,roll2,0.0,True
+cells,C-noS1feature,540.279008,540.279008,True,dff,,,,,roll2,0.0,True
+cells,C-oneseed,537.300889,537.300889,True,dff,,,,,roll2,0.0,True
+cells,S-stage1only,594.245089,594.245089,True,dff,,,,,roll2,0.0,True
+cells,S-feature,536.71256,536.71256,True,dff,,,,,roll2,0.0,True
+cells,S-direct,531.699976,531.699976,True,dff,,,,,roll2,0.0,True
+cells,F000,611.525468,611.525468,True,dff,,,,,roll2,0.0,True
+cells,F001,539.147601,539.147601,True,dff,,,,,roll2,0.0,True
+cells,F010,602.186306,602.186306,True,dff,,,,,roll2,0.0,True
+cells,F100,613.403342,613.403342,True,dff,,,,,roll2,0.0,True
+cells,F110,605.838469,605.838469,True,dff,,,,,roll2,0.0,True
+cells,F000-sa_main,593.853143,593.853143,True,dff,,,,,roll2,0.0,True
+cells,full,568.944046,568.944046,True,dff,,,,,roll3,0.0,True
+cells,A-ungated,579.205527,579.205527,True,dff,,,,,roll3,0.0,True
+cells,A-panel,571.890472,571.890472,True,dff,,,,,roll3,0.0,True
+cells,A-scalar,568.900937,568.900937,True,dff,,,,,roll3,0.0,True
+cells,A-sa_main,625.606129,625.606129,True,dff,,,,,roll3,0.0,True
+cells,A-no_pool,571.342767,571.342767,True,dff,,,,,roll3,0.0,True
+cells,A-online,568.784773,568.784773,True,dff,,,,,roll3,0.0,True
+cells,B-linear,538.499999,538.499999,True,dff,,,,,roll3,0.0,True
+cells,B-structural,681.016079,681.016079,True,dff,,,,,roll3,0.0,True
+cells,B-nodiscount,566.10418,566.10418,True,dff,,,,,roll3,0.0,True
+cells,B-equal,595.754546,595.754546,True,dff,,,,,roll3,0.0,True
+cells,B-frozen,573.570944,573.570944,True,dff,,,,,roll3,0.0,True
+cells,B-noclosure,568.944046,568.944046,True,dff,,,,,roll3,0.0,True
+cells,C-xgboost,564.205252,564.205252,True,dff,,,,,roll3,0.0,True
+cells,C-v1features,647.663311,647.663311,True,dff,,,,,roll3,0.0,True
+cells,C-noS1feature,568.269174,568.269174,True,dff,,,,,roll3,0.0,True
+cells,C-oneseed,579.039192,579.039192,True,dff,,,,,roll3,0.0,True
+cells,S-stage1only,625.606129,625.606129,True,dff,,,,,roll3,0.0,True
+cells,S-feature,543.686855,543.686855,True,dff,,,,,roll3,0.0,True
+cells,S-direct,545.839645,545.839645,True,dff,,,,,roll3,0.0,True
+cells,F000,624.039609,624.039609,True,dff,,,,,roll3,0.0,True
+cells,F001,548.243217,548.243217,True,dff,,,,,roll3,0.0,True
+cells,F010,617.042144,617.042144,True,dff,,,,,roll3,0.0,True
+cells,F100,630.312338,630.312338,True,dff,,,,,roll3,0.0,True
+cells,F110,621.918457,621.918457,True,dff,,,,,roll3,0.0,True
+cells,F000-sa_main,637.450591,637.450591,True,dff,,,,,roll3,0.0,True
+cells,full,5.31084,5.31084,True,spr_pandemic,,,,,primary,0.0,True
+cells,A-ungated,5.318771,5.318771,True,spr_pandemic,,,,,primary,0.0,True
+cells,A-panel,5.315303,5.315303,True,spr_pandemic,,,,,primary,0.0,True
+cells,A-scalar,5.325954,5.325954,True,spr_pandemic,,,,,primary,0.0,True
+cells,A-sa_main,5.363722,5.363722,True,spr_pandemic,,,,,primary,0.0,True
+cells,A-no_pool,5.345294,5.345294,True,spr_pandemic,,,,,primary,0.0,True
+cells,A-online,5.313575,5.313575,True,spr_pandemic,,,,,primary,0.0,True
+cells,B-linear,5.363274,5.363274,True,spr_pandemic,,,,,primary,0.0,True
+cells,B-structural,5.487982,5.487982,True,spr_pandemic,,,,,primary,0.0,True
+cells,B-ets,5.400584,5.400584,True,spr_pandemic,,,,,primary,0.0,True
+cells,B-nodiscount,5.348913,5.348913,True,spr_pandemic,,,,,primary,0.0,True
+cells,B-equal,5.308034,5.308034,True,spr_pandemic,,,,,primary,0.0,True
+cells,B-frozen,5.364464,5.364464,True,spr_pandemic,,,,,primary,0.0,True
+cells,B-noclosure,5.303934,5.303934,True,spr_pandemic,,,,,primary,0.0,True
+cells,C-xgboost,5.297335,5.297335,True,spr_pandemic,,,,,primary,0.0,True
+cells,C-v1features,5.346248,5.346248,True,spr_pandemic,,,,,primary,0.0,True
+cells,C-noS1feature,5.354196,5.354196,True,spr_pandemic,,,,,primary,0.0,True
+cells,C-oneseed,5.313106,5.313106,True,spr_pandemic,,,,,primary,0.0,True
+cells,S-stage1only,5.364219,5.364219,True,spr_pandemic,,,,,primary,0.0,True
+cells,S-feature,5.288076,5.288076,True,spr_pandemic,,,,,primary,0.0,True
+cells,S-direct,5.354675,5.354675,True,spr_pandemic,,,,,primary,0.0,True
+cells,F000,5.446504,5.446504,True,spr_pandemic,,,,,primary,0.0,True
+cells,F001,5.373653,5.373653,True,spr_pandemic,,,,,primary,0.0,True
+cells,F010,5.283389,5.283389,True,spr_pandemic,,,,,primary,0.0,True
+cells,F100,5.471976,5.471976,True,spr_pandemic,,,,,primary,0.0,True
+cells,F110,5.309611,5.309611,True,spr_pandemic,,,,,primary,0.0,True
+cells,F000-sa_main,5.698354,5.698354,True,spr_pandemic,,,,,primary,0.0,True
+cells,full,4.108758,4.108758,True,irpd,,,,,primary,0.0,True
+cells,A-ungated,4.103042,4.103042,True,irpd,,,,,primary,0.0,True
+cells,A-panel,4.103611,4.103611,True,irpd,,,,,primary,0.0,True
+cells,A-scalar,4.114917,4.114917,True,irpd,,,,,primary,0.0,True
+cells,A-sa_main,4.127468,4.127468,True,irpd,,,,,primary,0.0,True
+cells,A-no_pool,4.121725,4.121725,True,irpd,,,,,primary,0.0,True
+cells,A-online,4.108588,4.108588,True,irpd,,,,,primary,0.0,True
+cells,B-linear,4.100225,4.100225,True,irpd,,,,,primary,0.0,True
+cells,B-structural,4.122121,4.122121,True,irpd,,,,,primary,0.0,True
+cells,B-ets,4.121666,4.121666,True,irpd,,,,,primary,0.0,True
+cells,B-nodiscount,4.111292,4.111292,True,irpd,,,,,primary,0.0,True
+cells,B-equal,4.10795,4.10795,True,irpd,,,,,primary,0.0,True
+cells,B-frozen,4.138059,4.138059,True,irpd,,,,,primary,0.0,True
+cells,B-noclosure,4.102841,4.102841,True,irpd,,,,,primary,0.0,True
+cells,C-xgboost,4.106294,4.106294,True,irpd,,,,,primary,0.0,True
+cells,C-v1features,4.118071,4.118071,True,irpd,,,,,primary,0.0,True
+cells,C-noS1feature,4.112687,4.112687,True,irpd,,,,,primary,0.0,True
+cells,C-oneseed,4.109106,4.109106,True,irpd,,,,,primary,0.0,True
+cells,S-stage1only,4.135215,4.135215,True,irpd,,,,,primary,0.0,True
+cells,S-feature,4.086402,4.086402,True,irpd,,,,,primary,0.0,True
+cells,S-direct,4.101398,4.101398,True,irpd,,,,,primary,0.0,True
+cells,F000,4.131905,4.131905,True,irpd,,,,,primary,0.0,True
+cells,F001,4.099207,4.099207,True,irpd,,,,,primary,0.0,True
+cells,F010,4.113681,4.113681,True,irpd,,,,,primary,0.0,True
+cells,F100,4.118303,4.118303,True,irpd,,,,,primary,0.0,True
+cells,F110,4.117048,4.117048,True,irpd,,,,,primary,0.0,True
+cells,F000-sa_main,4.132543,4.132543,True,irpd,,,,,primary,0.0,True
+cells,full,3.114628,3.114628,True,irpd,,,,,roll0,0.0,True
+cells,A-ungated,3.116591,3.116591,True,irpd,,,,,roll0,0.0,True
+cells,A-panel,3.115944,3.115944,True,irpd,,,,,roll0,0.0,True
+cells,A-scalar,3.117964,3.117964,True,irpd,,,,,roll0,0.0,True
+cells,A-sa_main,3.161703,3.161703,True,irpd,,,,,roll0,0.0,True
+cells,A-no_pool,3.124107,3.124107,True,irpd,,,,,roll0,0.0,True
+cells,A-online,3.113993,3.113993,True,irpd,,,,,roll0,0.0,True
+cells,B-linear,3.127988,3.127988,True,irpd,,,,,roll0,0.0,True
+cells,B-structural,3.13871,3.13871,True,irpd,,,,,roll0,0.0,True
+cells,B-ets,3.162105,3.162105,True,irpd,,,,,roll0,0.0,True
+cells,B-nodiscount,3.130006,3.130006,True,irpd,,,,,roll0,0.0,True
+cells,B-equal,3.111132,3.111132,True,irpd,,,,,roll0,0.0,True
+cells,B-frozen,3.119463,3.119463,True,irpd,,,,,roll0,0.0,True
+cells,B-noclosure,3.116568,3.116568,True,irpd,,,,,roll0,0.0,True
+cells,C-xgboost,3.121184,3.121184,True,irpd,,,,,roll0,0.0,True
+cells,C-v1features,3.123893,3.123893,True,irpd,,,,,roll0,0.0,True
+cells,C-noS1feature,3.125296,3.125296,True,irpd,,,,,roll0,0.0,True
+cells,C-oneseed,3.115008,3.115008,True,irpd,,,,,roll0,0.0,True
+cells,S-stage1only,3.156402,3.156402,True,irpd,,,,,roll0,0.0,True
+cells,S-feature,3.114856,3.114856,True,irpd,,,,,roll0,0.0,True
+cells,S-direct,3.120453,3.120453,True,irpd,,,,,roll0,0.0,True
+cells,F000,3.162017,3.162017,True,irpd,,,,,roll0,0.0,True
+cells,F001,3.128677,3.128677,True,irpd,,,,,roll0,0.0,True
+cells,F010,3.138573,3.138573,True,irpd,,,,,roll0,0.0,True
+cells,F100,3.161825,3.161825,True,irpd,,,,,roll0,0.0,True
+cells,F110,3.140191,3.140191,True,irpd,,,,,roll0,0.0,True
+cells,F000-sa_main,3.185251,3.185251,True,irpd,,,,,roll0,0.0,True
+cells,full,3.795722,3.795722,True,irpd,,,,,roll1,0.0,True
+cells,A-ungated,3.794133,3.794133,True,irpd,,,,,roll1,0.0,True
+cells,A-panel,3.794133,3.794133,True,irpd,,,,,roll1,0.0,True
+cells,A-scalar,3.800057,3.800057,True,irpd,,,,,roll1,0.0,True
+cells,A-sa_main,3.798555,3.798555,True,irpd,,,,,roll1,0.0,True
+cells,A-no_pool,3.801391,3.801391,True,irpd,,,,,roll1,0.0,True
+cells,A-online,3.795157,3.795157,True,irpd,,,,,roll1,0.0,True
+cells,B-linear,3.778114,3.778114,True,irpd,,,,,roll1,0.0,True
+cells,B-structural,3.748571,3.748571,True,irpd,,,,,roll1,0.0,True
+cells,B-ets,3.763681,3.763681,True,irpd,,,,,roll1,0.0,True
+cells,B-nodiscount,3.773692,3.773692,True,irpd,,,,,roll1,0.0,True
+cells,B-equal,3.794554,3.794554,True,irpd,,,,,roll1,0.0,True
+cells,B-frozen,3.797224,3.797224,True,irpd,,,,,roll1,0.0,True
+cells,B-noclosure,3.79158,3.79158,True,irpd,,,,,roll1,0.0,True
+cells,C-xgboost,3.793678,3.793678,True,irpd,,,,,roll1,0.0,True
+cells,C-v1features,3.802056,3.802056,True,irpd,,,,,roll1,0.0,True
+cells,C-noS1feature,3.797198,3.797198,True,irpd,,,,,roll1,0.0,True
+cells,C-oneseed,3.797485,3.797485,True,irpd,,,,,roll1,0.0,True
+cells,S-stage1only,3.809579,3.809579,True,irpd,,,,,roll1,0.0,True
+cells,S-feature,3.761001,3.761001,True,irpd,,,,,roll1,0.0,True
+cells,S-direct,3.761266,3.761266,True,irpd,,,,,roll1,0.0,True
+cells,F000,3.764197,3.764197,True,irpd,,,,,roll1,0.0,True
+cells,F001,3.768243,3.768243,True,irpd,,,,,roll1,0.0,True
+cells,F010,3.793369,3.793369,True,irpd,,,,,roll1,0.0,True
+cells,F100,3.771467,3.771467,True,irpd,,,,,roll1,0.0,True
+cells,F110,3.795166,3.795166,True,irpd,,,,,roll1,0.0,True
+cells,F000-sa_main,3.815355,3.815355,True,irpd,,,,,roll1,0.0,True
+cells,full,3.571925,3.571925,True,irpd,,,,,roll2,0.0,True
+cells,A-ungated,3.573284,3.573284,True,irpd,,,,,roll2,0.0,True
+cells,A-panel,3.573284,3.573284,True,irpd,,,,,roll2,0.0,True
+cells,A-scalar,3.576151,3.576151,True,irpd,,,,,roll2,0.0,True
+cells,A-sa_main,3.585102,3.585102,True,irpd,,,,,roll2,0.0,True
+cells,A-no_pool,3.579819,3.579819,True,irpd,,,,,roll2,0.0,True
+cells,A-online,3.5713,3.5713,True,irpd,,,,,roll2,0.0,True
+cells,B-linear,3.603305,3.603305,True,irpd,,,,,roll2,0.0,True
+cells,B-structural,3.594668,3.594668,True,irpd,,,,,roll2,0.0,True
+cells,B-ets,3.595542,3.595542,True,irpd,,,,,roll2,0.0,True
+cells,B-nodiscount,3.582387,3.582387,True,irpd,,,,,roll2,0.0,True
+cells,B-equal,3.570816,3.570816,True,irpd,,,,,roll2,0.0,True
+cells,B-frozen,3.589787,3.589787,True,irpd,,,,,roll2,0.0,True
+cells,B-noclosure,3.570248,3.570248,True,irpd,,,,,roll2,0.0,True
+cells,C-xgboost,3.569363,3.569363,True,irpd,,,,,roll2,0.0,True
+cells,C-v1features,3.578133,3.578133,True,irpd,,,,,roll2,0.0,True
+cells,C-noS1feature,3.574385,3.574385,True,irpd,,,,,roll2,0.0,True
+cells,C-oneseed,3.571643,3.571643,True,irpd,,,,,roll2,0.0,True
+cells,S-stage1only,3.595137,3.595137,True,irpd,,,,,roll2,0.0,True
+cells,S-feature,3.579536,3.579536,True,irpd,,,,,roll2,0.0,True
+cells,S-direct,3.596282,3.596282,True,irpd,,,,,roll2,0.0,True
+cells,F000,3.582091,3.582091,True,irpd,,,,,roll2,0.0,True
+cells,F001,3.604233,3.604233,True,irpd,,,,,roll2,0.0,True
+cells,F010,3.581074,3.581074,True,irpd,,,,,roll2,0.0,True
+cells,F100,3.58401,3.58401,True,irpd,,,,,roll2,0.0,True
+cells,F110,3.579451,3.579451,True,irpd,,,,,roll2,0.0,True
+cells,F000-sa_main,3.660541,3.660541,True,irpd,,,,,roll2,0.0,True
+cells,full,5.137907,5.137907,True,irpd,,,,,roll3,0.0,True
+cells,A-ungated,5.140075,5.140075,True,irpd,,,,,roll3,0.0,True
+cells,A-panel,5.139061,5.139061,True,irpd,,,,,roll3,0.0,True
+cells,A-scalar,5.142176,5.142176,True,irpd,,,,,roll3,0.0,True
+cells,A-sa_main,5.162237,5.162237,True,irpd,,,,,roll3,0.0,True
+cells,A-no_pool,5.146283,5.146283,True,irpd,,,,,roll3,0.0,True
+cells,A-online,5.13676,5.13676,True,irpd,,,,,roll3,0.0,True
+cells,B-linear,5.166418,5.166418,True,irpd,,,,,roll3,0.0,True
+cells,B-structural,5.141722,5.141722,True,irpd,,,,,roll3,0.0,True
+cells,B-ets,5.149949,5.149949,True,irpd,,,,,roll3,0.0,True
+cells,B-nodiscount,5.145126,5.145126,True,irpd,,,,,roll3,0.0,True
+cells,B-equal,5.136991,5.136991,True,irpd,,,,,roll3,0.0,True
+cells,B-frozen,5.141284,5.141284,True,irpd,,,,,roll3,0.0,True
+cells,B-noclosure,5.133313,5.133313,True,irpd,,,,,roll3,0.0,True
+cells,C-xgboost,5.142785,5.142785,True,irpd,,,,,roll3,0.0,True
+cells,C-v1features,5.159491,5.159491,True,irpd,,,,,roll3,0.0,True
+cells,C-noS1feature,5.139563,5.139563,True,irpd,,,,,roll3,0.0,True
+cells,C-oneseed,5.137812,5.137812,True,irpd,,,,,roll3,0.0,True
+cells,S-stage1only,5.172824,5.172824,True,irpd,,,,,roll3,0.0,True
+cells,S-feature,5.13035,5.13035,True,irpd,,,,,roll3,0.0,True
+cells,S-direct,5.143813,5.143813,True,irpd,,,,,roll3,0.0,True
+cells,F000,5.217703,5.217703,True,irpd,,,,,roll3,0.0,True
+cells,F001,5.167393,5.167393,True,irpd,,,,,roll3,0.0,True
+cells,F010,5.158447,5.158447,True,irpd,,,,,roll3,0.0,True
+cells,F100,5.213478,5.213478,True,irpd,,,,,roll3,0.0,True
+cells,F110,5.157498,5.157498,True,irpd,,,,,roll3,0.0,True
+cells,F000-sa_main,5.226494,5.226494,True,irpd,,,,,roll3,0.0,True
+cells,full,4.069765,4.069765,True,spr,,,,,primary,0.0,True
+cells,A-ungated,4.068975,4.068975,True,spr,,,,,primary,0.0,True
+cells,A-panel,4.068975,4.068975,True,spr,,,,,primary,0.0,True
+cells,A-scalar,4.075672,4.075672,True,spr,,,,,primary,0.0,True
+cells,A-sa_main,4.092237,4.092237,True,spr,,,,,primary,0.0,True
+cells,A-no_pool,4.078585,4.078585,True,spr,,,,,primary,0.0,True
+cells,A-online,4.071918,4.071918,True,spr,,,,,primary,0.0,True
+cells,B-linear,4.114782,4.114782,True,spr,,,,,primary,0.0,True
+cells,B-structural,4.06402,4.06402,True,spr,,,,,primary,0.0,True
+cells,B-ets,4.114581,4.114581,True,spr,,,,,primary,0.0,True
+cells,B-nodiscount,4.081726,4.081726,True,spr,,,,,primary,0.0,True
+cells,B-equal,4.065022,4.065022,True,spr,,,,,primary,0.0,True
+cells,B-frozen,4.107882,4.107882,True,spr,,,,,primary,0.0,True
+cells,B-noclosure,4.093331,4.093331,True,spr,,,,,primary,0.0,True
+cells,C-xgboost,4.067596,4.067596,True,spr,,,,,primary,0.0,True
+cells,C-v1features,4.080849,4.080849,True,spr,,,,,primary,0.0,True
+cells,C-noS1feature,4.081318,4.081318,True,spr,,,,,primary,0.0,True
+cells,C-oneseed,4.072341,4.072341,True,spr,,,,,primary,0.0,True
+cells,S-stage1only,4.121954,4.121954,True,spr,,,,,primary,0.0,True
+cells,S-feature,4.031388,4.031388,True,spr,,,,,primary,0.0,True
+cells,S-direct,4.092035,4.092035,True,spr,,,,,primary,0.0,True
+cells,F000,4.189947,4.189947,True,spr,,,,,primary,0.0,True
+cells,F001,4.110143,4.110143,True,spr,,,,,primary,0.0,True
+cells,F010,4.090134,4.090134,True,spr,,,,,primary,0.0,True
+cells,F100,4.187284,4.187284,True,spr,,,,,primary,0.0,True
+cells,F110,4.090036,4.090036,True,spr,,,,,primary,0.0,True
+cells,F000-sa_main,4.21678,4.21678,True,spr,,,,,primary,0.0,True
+cells,full,3.512961,3.512961,True,spr,,,,,roll0,0.0,True
+cells,A-ungated,3.507478,3.507478,True,spr,,,,,roll0,0.0,True
+cells,A-panel,3.507308,3.507308,True,spr,,,,,roll0,0.0,True
+cells,A-scalar,3.522358,3.522358,True,spr,,,,,roll0,0.0,True
+cells,A-sa_main,3.524382,3.524382,True,spr,,,,,roll0,0.0,True
+cells,A-no_pool,3.529082,3.529082,True,spr,,,,,roll0,0.0,True
+cells,A-online,3.508485,3.508485,True,spr,,,,,roll0,0.0,True
+cells,B-linear,3.541938,3.541938,True,spr,,,,,roll0,0.0,True
+cells,B-structural,3.492507,3.492507,True,spr,,,,,roll0,0.0,True
+cells,B-ets,3.543102,3.543102,True,spr,,,,,roll0,0.0,True
+cells,B-nodiscount,3.501743,3.501743,True,spr,,,,,roll0,0.0,True
+cells,B-equal,3.511334,3.511334,True,spr,,,,,roll0,0.0,True
+cells,B-frozen,3.528448,3.528448,True,spr,,,,,roll0,0.0,True
+cells,B-noclosure,3.514923,3.514923,True,spr,,,,,roll0,0.0,True
+cells,C-xgboost,3.512267,3.512267,True,spr,,,,,roll0,0.0,True
+cells,C-v1features,3.506884,3.506884,True,spr,,,,,roll0,0.0,True
+cells,C-noS1feature,3.524854,3.524854,True,spr,,,,,roll0,0.0,True
+cells,C-oneseed,3.5156,3.5156,True,spr,,,,,roll0,0.0,True
+cells,S-stage1only,3.53024,3.53024,True,spr,,,,,roll0,0.0,True
+cells,S-feature,3.498186,3.498186,True,spr,,,,,roll0,0.0,True
+cells,S-direct,3.557795,3.557795,True,spr,,,,,roll0,0.0,True
+cells,F000,3.601048,3.601048,True,spr,,,,,roll0,0.0,True
+cells,F001,3.541978,3.541978,True,spr,,,,,roll0,0.0,True
+cells,F010,3.523251,3.523251,True,spr,,,,,roll0,0.0,True
+cells,F100,3.605147,3.605147,True,spr,,,,,roll0,0.0,True
+cells,F110,3.522212,3.522212,True,spr,,,,,roll0,0.0,True
+cells,F000-sa_main,3.638192,3.638192,True,spr,,,,,roll0,0.0,True
+cells,full,3.841003,3.841003,True,spr,,,,,roll1,0.0,True
+cells,A-ungated,3.832748,3.832748,True,spr,,,,,roll1,0.0,True
+cells,A-panel,3.832147,3.832147,True,spr,,,,,roll1,0.0,True
+cells,A-scalar,3.848947,3.848947,True,spr,,,,,roll1,0.0,True
+cells,A-sa_main,3.858938,3.858938,True,spr,,,,,roll1,0.0,True
+cells,A-no_pool,3.84951,3.84951,True,spr,,,,,roll1,0.0,True
+cells,A-online,3.838137,3.838137,True,spr,,,,,roll1,0.0,True
+cells,B-linear,3.865242,3.865242,True,spr,,,,,roll1,0.0,True
+cells,B-structural,3.772478,3.772478,True,spr,,,,,roll1,0.0,True
+cells,B-ets,3.855044,3.855044,True,spr,,,,,roll1,0.0,True
+cells,B-nodiscount,3.833438,3.833438,True,spr,,,,,roll1,0.0,True
+cells,B-equal,3.839518,3.839518,True,spr,,,,,roll1,0.0,True
+cells,B-frozen,3.846663,3.846663,True,spr,,,,,roll1,0.0,True
+cells,B-noclosure,3.827286,3.827286,True,spr,,,,,roll1,0.0,True
+cells,C-xgboost,3.838477,3.838477,True,spr,,,,,roll1,0.0,True
+cells,C-v1features,3.84236,3.84236,True,spr,,,,,roll1,0.0,True
+cells,C-noS1feature,3.842683,3.842683,True,spr,,,,,roll1,0.0,True
+cells,C-oneseed,3.850797,3.850797,True,spr,,,,,roll1,0.0,True
+cells,S-stage1only,3.875273,3.875273,True,spr,,,,,roll1,0.0,True
+cells,S-feature,3.807431,3.807431,True,spr,,,,,roll1,0.0,True
+cells,S-direct,3.86247,3.86247,True,spr,,,,,roll1,0.0,True
+cells,F000,3.946225,3.946225,True,spr,,,,,roll1,0.0,True
+cells,F001,3.860647,3.860647,True,spr,,,,,roll1,0.0,True
+cells,F010,3.826696,3.826696,True,spr,,,,,roll1,0.0,True
+cells,F100,3.938,3.938,True,spr,,,,,roll1,0.0,True
+cells,F110,3.824352,3.824352,True,spr,,,,,roll1,0.0,True
+cells,F000-sa_main,3.996261,3.996261,True,spr,,,,,roll1,0.0,True
+cells,full,4.871979,4.871979,True,spr,,,,,roll2,0.0,True
+cells,A-ungated,4.865037,4.865037,True,spr,,,,,roll2,0.0,True
+cells,A-panel,4.867777,4.867777,True,spr,,,,,roll2,0.0,True
+cells,A-scalar,4.878284,4.878284,True,spr,,,,,roll2,0.0,True
+cells,A-sa_main,4.905573,4.905573,True,spr,,,,,roll2,0.0,True
+cells,A-no_pool,4.889687,4.889687,True,spr,,,,,roll2,0.0,True
+cells,A-online,4.872092,4.872092,True,spr,,,,,roll2,0.0,True
+cells,B-linear,4.883664,4.883664,True,spr,,,,,roll2,0.0,True
+cells,B-structural,4.818446,4.818446,True,spr,,,,,roll2,0.0,True
+cells,B-ets,4.991118,4.991118,True,spr,,,,,roll2,0.0,True
+cells,B-nodiscount,4.867747,4.867747,True,spr,,,,,roll2,0.0,True
+cells,B-equal,4.866216,4.866216,True,spr,,,,,roll2,0.0,True
+cells,B-frozen,4.911901,4.911901,True,spr,,,,,roll2,0.0,True
+cells,B-noclosure,4.939157,4.939157,True,spr,,,,,roll2,0.0,True
+cells,C-xgboost,4.868928,4.868928,True,spr,,,,,roll2,0.0,True
+cells,C-v1features,4.882697,4.882697,True,spr,,,,,roll2,0.0,True
+cells,C-noS1feature,4.896955,4.896955,True,spr,,,,,roll2,0.0,True
+cells,C-oneseed,4.880517,4.880517,True,spr,,,,,roll2,0.0,True
+cells,S-stage1only,4.977428,4.977428,True,spr,,,,,roll2,0.0,True
+cells,S-feature,4.793939,4.793939,True,spr,,,,,roll2,0.0,True
+cells,S-direct,4.852938,4.852938,True,spr,,,,,roll2,0.0,True
+cells,F000,5.019354,5.019354,True,spr,,,,,roll2,0.0,True
+cells,F001,4.879439,4.879439,True,spr,,,,,roll2,0.0,True
+cells,F010,4.884424,4.884424,True,spr,,,,,roll2,0.0,True
+cells,F100,5.016491,5.016491,True,spr,,,,,roll2,0.0,True
+cells,F110,4.893288,4.893288,True,spr,,,,,roll2,0.0,True
+cells,F000-sa_main,5.120762,5.120762,True,spr,,,,,roll2,0.0,True
+cells,full,3.90438,3.90438,True,spr,,,,,roll3,0.0,True
+cells,A-ungated,3.911063,3.911063,True,spr,,,,,roll3,0.0,True
+cells,A-panel,3.911063,3.911063,True,spr,,,,,roll3,0.0,True
+cells,A-scalar,3.908813,3.908813,True,spr,,,,,roll3,0.0,True
+cells,A-sa_main,3.902006,3.902006,True,spr,,,,,roll3,0.0,True
+cells,A-no_pool,3.906016,3.906016,True,spr,,,,,roll3,0.0,True
+cells,A-online,3.905037,3.905037,True,spr,,,,,roll3,0.0,True
+cells,B-linear,3.935723,3.935723,True,spr,,,,,roll3,0.0,True
+cells,B-structural,3.901922,3.901922,True,spr,,,,,roll3,0.0,True
+cells,B-ets,3.949274,3.949274,True,spr,,,,,roll3,0.0,True
+cells,B-nodiscount,3.895717,3.895717,True,spr,,,,,roll3,0.0,True
+cells,B-equal,3.902721,3.902721,True,spr,,,,,roll3,0.0,True
+cells,B-frozen,3.900419,3.900419,True,spr,,,,,roll3,0.0,True
+cells,B-noclosure,3.928833,3.928833,True,spr,,,,,roll3,0.0,True
+cells,C-xgboost,3.900851,3.900851,True,spr,,,,,roll3,0.0,True
+cells,C-v1features,3.93995,3.93995,True,spr,,,,,roll3,0.0,True
+cells,C-noS1feature,3.894875,3.894875,True,spr,,,,,roll3,0.0,True
+cells,C-oneseed,3.9156,3.9156,True,spr,,,,,roll3,0.0,True
+cells,S-stage1only,3.925128,3.925128,True,spr,,,,,roll3,0.0,True
+cells,S-feature,3.864407,3.864407,True,spr,,,,,roll3,0.0,True
+cells,S-direct,3.904472,3.904472,True,spr,,,,,roll3,0.0,True
+cells,F000,4.033959,4.033959,True,spr,,,,,roll3,0.0,True
+cells,F001,3.934371,3.934371,True,spr,,,,,roll3,0.0,True
+cells,F010,3.924133,3.924133,True,spr,,,,,roll3,0.0,True
+cells,F100,4.036195,4.036195,True,spr,,,,,roll3,0.0,True
+cells,F110,3.930085,3.930085,True,spr,,,,,roll3,0.0,True
+cells,F000-sa_main,4.064028,4.064028,True,spr,,,,,roll3,0.0,True
+comparators,"LightGBM, same inputs | full model",504.736905,504.736905,True,dff,,,,,primary,0.0,True
+comparators,"XGBoost, same inputs | full model",522.426082,522.426082,True,dff,,,,,primary,0.0,True
+comparators,"LightGBM, same inputs, refitted every 91 days | full model",494.913174,494.913174,True,dff,,,,,primary,0.0,True
+comparators,AR-LRX (published) | full model,562.122745,562.122745,True,dff,,,,,primary,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",568.001186,568.001186,True,dff,,,,,primary,0.0,True
+comparators,"Stage one alone, published linear | full model",568.001186,568.001186,True,dff,,,,,primary,0.0,True
+comparators,"Stage one alone, published structural | full model",1376.897956,1376.897956,True,dff,,,,,primary,0.0,True
+comparators,Seasonal naive | full model,831.03228,831.03228,True,dff,,,,,primary,0.0,True
+comparators,"LightGBM, same inputs | full model",457.974182,457.974182,True,dff,,,,,roll0,0.0,True
+comparators,"XGBoost, same inputs | full model",466.469364,466.469364,True,dff,,,,,roll0,0.0,True
+comparators,AR-LRX (published) | full model,548.003518,548.003518,True,dff,,,,,roll0,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",545.467987,545.467987,True,dff,,,,,roll0,0.0,True
+comparators,"Stage one alone, published linear | full model",545.467987,545.467987,True,dff,,,,,roll0,0.0,True
+comparators,"Stage one alone, published structural | full model",1284.84439,1284.84439,True,dff,,,,,roll0,0.0,True
+comparators,Seasonal naive | full model,787.141563,787.141563,True,dff,,,,,roll0,0.0,True
+comparators,"LightGBM, same inputs | full model",497.171966,497.171966,True,dff,,,,,roll1,0.0,True
+comparators,"XGBoost, same inputs | full model",513.280345,513.280345,True,dff,,,,,roll1,0.0,True
+comparators,AR-LRX (published) | full model,544.161052,544.161052,True,dff,,,,,roll1,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",567.704816,567.704816,True,dff,,,,,roll1,0.0,True
+comparators,"Stage one alone, published linear | full model",567.704816,567.704816,True,dff,,,,,roll1,0.0,True
+comparators,"Stage one alone, published structural | full model",1339.319852,1339.319852,True,dff,,,,,roll1,0.0,True
+comparators,Seasonal naive | full model,834.154249,834.154249,True,dff,,,,,roll1,0.0,True
+comparators,"LightGBM, same inputs | full model",531.699976,531.699976,True,dff,,,,,roll2,0.0,True
+comparators,"XGBoost, same inputs | full model",534.635785,534.635785,True,dff,,,,,roll2,0.0,True
+comparators,AR-LRX (published) | full model,611.525468,611.525468,True,dff,,,,,roll2,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",593.853143,593.853143,True,dff,,,,,roll2,0.0,True
+comparators,"Stage one alone, published linear | full model",593.853143,593.853143,True,dff,,,,,roll2,0.0,True
+comparators,"Stage one alone, published structural | full model",1250.624228,1250.624228,True,dff,,,,,roll2,0.0,True
+comparators,Seasonal naive | full model,836.832366,836.832366,True,dff,,,,,roll2,0.0,True
+comparators,"LightGBM, same inputs | full model",545.839645,545.839645,True,dff,,,,,roll3,0.0,True
+comparators,"XGBoost, same inputs | full model",544.741596,544.741596,True,dff,,,,,roll3,0.0,True
+comparators,AR-LRX (published) | full model,624.039609,624.039609,True,dff,,,,,roll3,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",637.450591,637.450591,True,dff,,,,,roll3,0.0,True
+comparators,"Stage one alone, published linear | full model",637.450591,637.450591,True,dff,,,,,roll3,0.0,True
+comparators,"Stage one alone, published structural | full model",1126.730507,1126.730507,True,dff,,,,,roll3,0.0,True
+comparators,Seasonal naive | full model,862.935158,862.935158,True,dff,,,,,roll3,0.0,True
+comparators,"LightGBM, same inputs | full model",5.354675,5.354675,True,spr_pandemic,,,,,primary,0.0,True
+comparators,"XGBoost, same inputs | full model",5.356907,5.356907,True,spr_pandemic,,,,,primary,0.0,True
+comparators,AR-LRX (published) | full model,5.446504,5.446504,True,spr_pandemic,,,,,primary,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",5.698354,5.698354,True,spr_pandemic,,,,,primary,0.0,True
+comparators,"Stage one alone, published linear | full model",5.898406,5.898406,True,spr_pandemic,,,,,primary,0.0,True
+comparators,"Stage one alone, published structural | full model",6.42824,6.42824,True,spr_pandemic,,,,,primary,0.0,True
+comparators,ETS | full model,5.439145,5.439145,True,spr_pandemic,,,,,primary,0.0,True
+comparators,Seasonal naive | full model,6.113217,6.113217,True,spr_pandemic,,,,,primary,0.0,True
+comparators,"LightGBM, same inputs | full model",4.101398,4.101398,True,irpd,,,,,primary,0.0,True
+comparators,"XGBoost, same inputs | full model",4.097885,4.097885,True,irpd,,,,,primary,0.0,True
+comparators,"LightGBM, same inputs, refitted every 91 days | full model",4.100051,4.100051,True,irpd,,,,,primary,0.0,True
+comparators,AR-LRX (published) | full model,4.131905,4.131905,True,irpd,,,,,primary,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",4.132543,4.132543,True,irpd,,,,,primary,0.0,True
+comparators,"Stage one alone, published linear | full model",4.354357,4.354357,True,irpd,,,,,primary,0.0,True
+comparators,"Stage one alone, published structural | full model",5.108725,5.108725,True,irpd,,,,,primary,0.0,True
+comparators,ETS | full model,4.209602,4.209602,True,irpd,,,,,primary,0.0,True
+comparators,Seasonal naive | full model,4.866654,4.866654,True,irpd,,,,,primary,0.0,True
+comparators,"LightGBM, same inputs | full model",3.120453,3.120453,True,irpd,,,,,roll0,0.0,True
+comparators,"XGBoost, same inputs | full model",3.147033,3.147033,True,irpd,,,,,roll0,0.0,True
+comparators,AR-LRX (published) | full model,3.162017,3.162017,True,irpd,,,,,roll0,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",3.185251,3.185251,True,irpd,,,,,roll0,0.0,True
+comparators,"Stage one alone, published linear | full model",3.395845,3.395845,True,irpd,,,,,roll0,0.0,True
+comparators,"Stage one alone, published structural | full model",4.220085,4.220085,True,irpd,,,,,roll0,0.0,True
+comparators,ETS | full model,3.237765,3.237765,True,irpd,,,,,roll0,0.0,True
+comparators,Seasonal naive | full model,3.847509,3.847509,True,irpd,,,,,roll0,0.0,True
+comparators,"LightGBM, same inputs | full model",3.761266,3.761266,True,irpd,,,,,roll1,0.0,True
+comparators,"XGBoost, same inputs | full model",3.751288,3.751288,True,irpd,,,,,roll1,0.0,True
+comparators,AR-LRX (published) | full model,3.764197,3.764197,True,irpd,,,,,roll1,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",3.815355,3.815355,True,irpd,,,,,roll1,0.0,True
+comparators,"Stage one alone, published linear | full model",4.03192,4.03192,True,irpd,,,,,roll1,0.0,True
+comparators,"Stage one alone, published structural | full model",4.918229,4.918229,True,irpd,,,,,roll1,0.0,True
+comparators,ETS | full model,3.819477,3.819477,True,irpd,,,,,roll1,0.0,True
+comparators,Seasonal naive | full model,4.422556,4.422556,True,irpd,,,,,roll1,0.0,True
+comparators,"LightGBM, same inputs | full model",3.596282,3.596282,True,irpd,,,,,roll2,0.0,True
+comparators,"XGBoost, same inputs | full model",3.596767,3.596767,True,irpd,,,,,roll2,0.0,True
+comparators,AR-LRX (published) | full model,3.582091,3.582091,True,irpd,,,,,roll2,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",3.660541,3.660541,True,irpd,,,,,roll2,0.0,True
+comparators,"Stage one alone, published linear | full model",3.873151,3.873151,True,irpd,,,,,roll2,0.0,True
+comparators,"Stage one alone, published structural | full model",4.759547,4.759547,True,irpd,,,,,roll2,0.0,True
+comparators,ETS | full model,3.628785,3.628785,True,irpd,,,,,roll2,0.0,True
+comparators,Seasonal naive | full model,4.30493,4.30493,True,irpd,,,,,roll2,0.0,True
+comparators,"LightGBM, same inputs | full model",5.143813,5.143813,True,irpd,,,,,roll3,0.0,True
+comparators,"XGBoost, same inputs | full model",5.156876,5.156876,True,irpd,,,,,roll3,0.0,True
+comparators,AR-LRX (published) | full model,5.217703,5.217703,True,irpd,,,,,roll3,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",5.226494,5.226494,True,irpd,,,,,roll3,0.0,True
+comparators,"Stage one alone, published linear | full model",5.385514,5.385514,True,irpd,,,,,roll3,0.0,True
+comparators,"Stage one alone, published structural | full model",5.845868,5.845868,True,irpd,,,,,roll3,0.0,True
+comparators,ETS | full model,5.191322,5.191322,True,irpd,,,,,roll3,0.0,True
+comparators,Seasonal naive | full model,6.216186,6.216186,True,irpd,,,,,roll3,0.0,True
+comparators,"LightGBM, same inputs | full model",4.092035,4.092035,True,spr,,,,,primary,0.0,True
+comparators,"XGBoost, same inputs | full model",4.094151,4.094151,True,spr,,,,,primary,0.0,True
+comparators,"LightGBM, same inputs, refitted every 91 days | full model",4.088592,4.088592,True,spr,,,,,primary,0.0,True
+comparators,AR-LRX (published) | full model,4.189947,4.189947,True,spr,,,,,primary,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",4.21678,4.21678,True,spr,,,,,primary,0.0,True
+comparators,"Stage one alone, published linear | full model",4.441157,4.441157,True,spr,,,,,primary,0.0,True
+comparators,"Stage one alone, published structural | full model",4.717224,4.717224,True,spr,,,,,primary,0.0,True
+comparators,ETS | full model,4.239742,4.239742,True,spr,,,,,primary,0.0,True
+comparators,Seasonal naive | full model,5.251902,5.251902,True,spr,,,,,primary,0.0,True
+comparators,"LightGBM, same inputs | full model",3.557795,3.557795,True,spr,,,,,roll0,0.0,True
+comparators,"XGBoost, same inputs | full model",3.546538,3.546538,True,spr,,,,,roll0,0.0,True
+comparators,AR-LRX (published) | full model,3.601048,3.601048,True,spr,,,,,roll0,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",3.638192,3.638192,True,spr,,,,,roll0,0.0,True
+comparators,"Stage one alone, published linear | full model",3.781394,3.781394,True,spr,,,,,roll0,0.0,True
+comparators,"Stage one alone, published structural | full model",4.139225,4.139225,True,spr,,,,,roll0,0.0,True
+comparators,ETS | full model,3.636288,3.636288,True,spr,,,,,roll0,0.0,True
+comparators,Seasonal naive | full model,4.586719,4.586719,True,spr,,,,,roll0,0.0,True
+comparators,"LightGBM, same inputs | full model",3.86247,3.86247,True,spr,,,,,roll1,0.0,True
+comparators,"XGBoost, same inputs | full model",3.865562,3.865562,True,spr,,,,,roll1,0.0,True
+comparators,AR-LRX (published) | full model,3.946225,3.946225,True,spr,,,,,roll1,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",3.996261,3.996261,True,spr,,,,,roll1,0.0,True
+comparators,"Stage one alone, published linear | full model",4.199528,4.199528,True,spr,,,,,roll1,0.0,True
+comparators,"Stage one alone, published structural | full model",4.259769,4.259769,True,spr,,,,,roll1,0.0,True
+comparators,ETS | full model,3.964703,3.964703,True,spr,,,,,roll1,0.0,True
+comparators,Seasonal naive | full model,4.730024,4.730024,True,spr,,,,,roll1,0.0,True
+comparators,"LightGBM, same inputs | full model",4.852938,4.852938,True,spr,,,,,roll2,0.0,True
+comparators,"XGBoost, same inputs | full model",4.855789,4.855789,True,spr,,,,,roll2,0.0,True
+comparators,AR-LRX (published) | full model,5.019354,5.019354,True,spr,,,,,roll2,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",5.120762,5.120762,True,spr,,,,,roll2,0.0,True
+comparators,"Stage one alone, published linear | full model",5.38407,5.38407,True,spr,,,,,roll2,0.0,True
+comparators,"Stage one alone, published structural | full model",5.264233,5.264233,True,spr,,,,,roll2,0.0,True
+comparators,ETS | full model,5.157281,5.157281,True,spr,,,,,roll2,0.0,True
+comparators,Seasonal naive | full model,5.672338,5.672338,True,spr,,,,,roll2,0.0,True
+comparators,"LightGBM, same inputs | full model",3.904472,3.904472,True,spr,,,,,roll3,0.0,True
+comparators,"XGBoost, same inputs | full model",3.916487,3.916487,True,spr,,,,,roll3,0.0,True
+comparators,AR-LRX (published) | full model,4.033959,4.033959,True,spr,,,,,roll3,0.0,True
+comparators,"AR-LRX, earlier pre-registered rule | full model",4.064028,4.064028,True,spr,,,,,roll3,0.0,True
+comparators,"Stage one alone, published linear | full model",4.214996,4.214996,True,spr,,,,,roll3,0.0,True
+comparators,"Stage one alone, published structural | full model",4.532852,4.532852,True,spr,,,,,roll3,0.0,True
+comparators,ETS | full model,4.018807,4.018807,True,spr,,,,,roll3,0.0,True
+comparators,Seasonal naive | full model,5.139664,5.139664,True,spr,,,,,roll3,0.0,True

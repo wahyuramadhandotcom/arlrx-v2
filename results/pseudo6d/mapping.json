@@ -1,0 +1,37 @@
+{
+ "note": "PSEUDO-CONFIRMATION DATA built from the development data for step 6d (D27); exploratory, not the confirmation data",
+ "decision": "D27",
+ "sources": {
+  "dff": "M5, weekly store x department totals",
+  "irpd": "M5, one store, items, daily",
+  "spr": "Favorita, two stores of one city, items, daily",
+  "spr_pandemic": "Favorita, the stores of spr, dated origin of D21e moved back six years"
+ },
+ "cut": {
+  "m5": "2014-10-20",
+  "favorita": "2016-03-29"
+ },
+ "cut_in_stage3_jobs": {
+  "m5": "2014-10-20",
+  "favorita": "2016-03-29"
+ },
+ "spr_pandemic_dates": {
+  "val_start": "2013-12-18",
+  "test_start": "2014-03-11",
+  "test_periods": 42
+ },
+ "caps": {
+  "dff": null,
+  "irpd": 300,
+  "spr": 250
+ },
+ "selection": {
+  "min_share": 0.5,
+  "window": {
+   "D": 365,
+   "W": 52
+  },
+  "seed": 20261221
+ },
+ "deep_learning": "not run in 6d (D27)"
+}

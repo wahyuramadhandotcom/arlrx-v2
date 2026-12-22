@@ -1,0 +1,19 @@
+analysis,hypothesis,dataset,comparator,bound_pct,n_splits,complete,estimate_pct,upper_pct,lo95_pct,hi95_pct,p_one_sided,below_bound,n_rep_undefined,n_series_min,n_undefined_max,p_holm,supported
+decisive,H1,dff,S-direct,0.0,5,True,0.407674,2.349877,-1.615576,2.722147,0.646,False,0,70,0,1.0,False
+decisive,H1,irpd,S-direct,0.0,5,True,-0.526935,0.105359,-1.072576,0.215638,0.0935,False,0,300,0,0.2805,False
+decisive,H1,spr,S-direct,0.0,5,True,-1.639436,-1.19382,-2.165835,-1.132048,0.0,True,0,500,0,0.0,True
+decisive,H2,dff,B-linear,0.0,5,True,2.868564,5.046174,0.722115,5.534387,0.995,False,0,70,0,1.0,False
+decisive,H2,irpd,B-linear,0.0,5,True,-1.093984,-0.500304,-1.85076,-0.380023,0.0015,True,0,300,0,0.0075,True
+decisive,H2,spr,B-linear,0.0,5,True,-1.997725,-1.450942,-2.671351,-1.365171,0.0,True,0,500,0,0.0,True
+decisive,H3,dff,A-scalar,0.5,5,True,-0.403925,-0.08744,-0.717626,-0.027148,0.002,True,0,70,0,0.008,True
+decisive,H3,irpd,A-scalar,0.5,5,True,-0.150389,-0.099597,-0.326722,-0.087362,0.0,True,0,300,0,0.0,True
+decisive,H3,spr,A-scalar,0.5,5,True,-0.113611,-0.051525,-0.230361,-0.03852,0.0,True,0,500,0,0.0,True
+primary split only,H1,dff,S-direct,0.0,1,True,1.153235,3.732644,-1.960591,4.277886,0.753,False,0,70,0,1.0,False
+primary split only,H1,irpd,S-direct,0.0,1,True,-0.57284,-0.064633,-1.162698,0.019591,0.031,True,0,300,0,0.093,False
+primary split only,H1,spr,S-direct,0.0,1,True,-1.32856,-0.982084,-1.850639,-0.906165,0.0,True,0,500,0,0.0,True
+primary split only,H2,dff,B-linear,0.0,1,True,4.416293,7.22969,1.310371,7.873812,0.999,False,0,70,0,1.0,False
+primary split only,H2,irpd,B-linear,0.0,1,True,-1.185632,-0.523803,-2.111202,-0.418489,0.001,True,0,300,0,0.004,True
+primary split only,H2,spr,B-linear,0.0,1,True,-1.61295,-1.23441,-2.175038,-1.168599,0.0,True,0,500,0,0.0,True
+primary split only,H3,dff,A-scalar,0.5,1,True,-0.671254,-0.19205,-1.175702,-0.112199,0.0,True,0,70,0,0.0,True
+primary split only,H3,irpd,A-scalar,0.5,1,True,-0.131193,-0.049445,-0.253113,-0.039354,0.0,True,0,300,0,0.0,True
+primary split only,H3,spr,A-scalar,0.5,1,True,-0.042497,0.037289,-0.136708,0.053503,0.0,True,0,500,0,0.0,True

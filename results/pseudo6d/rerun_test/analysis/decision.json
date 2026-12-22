@@ -1,0 +1,85 @@
+{
+  "complete": true,
+  "summary": "Supported (Holm-adjusted p <= 0.05): H1 on 1 of 3 datasets; H2 on 2 of 3 datasets; H3 on 3 of 3 datasets",
+  "alpha": 0.05,
+  "n_boot": 2000,
+  "seed": 20261221,
+  "ni_margin_pct": 0.49999999999998934,
+  "hypotheses": {
+    "H1": {
+      "comparator": "S-direct",
+      "bound_pct": 0.0,
+      "text": "the full model is more accurate than LightGBM with the same inputs"
+    },
+    "H2": {
+      "comparator": "B-linear",
+      "bound_pct": 0.0,
+      "text": "the adaptive first stage is more accurate than the published linear first stage"
+    },
+    "H3": {
+      "comparator": "A-scalar",
+      "bound_pct": 0.49999999999998934,
+      "text": "the evidence-weighted gate is not less accurate than the per-series scalar gate by more than 0.5 %"
+    }
+  },
+  "claims": {
+    "H1": "limited: supported on 1 of 3 datasets; reported per dataset, no general claim",
+    "H2": "limited: supported on 2 of 3 datasets; reported per dataset, no general claim",
+    "H3": "general: supported on every confirmation dataset"
+  },
+  "decisions": [
+    {
+      "hypothesis": "H1",
+      "dataset": "dff",
+      "supported": false
+    },
+    {
+      "hypothesis": "H1",
+      "dataset": "irpd",
+      "supported": false
+    },
+    {
+      "hypothesis": "H1",
+      "dataset": "spr",
+      "supported": true
+    },
+    {
+      "hypothesis": "H2",
+      "dataset": "dff",
+      "supported": false
+    },
+    {
+      "hypothesis": "H2",
+      "dataset": "irpd",
+      "supported": true
+    },
+    {
+      "hypothesis": "H2",
+      "dataset": "spr",
+      "supported": true
+    },
+    {
+      "hypothesis": "H3",
+      "dataset": "dff",
+      "supported": true
+    },
+    {
+      "hypothesis": "H3",
+      "dataset": "irpd",
+      "supported": true
+    },
+    {
+      "hypothesis": "H3",
+      "dataset": "spr",
+      "supported": true
+    }
+  ],
+  "fit_code": "fe66a54f2945",
+  "deep_code": "52fe5f6f83e0",
+  "eval_code": "1ae2581927c7",
+  "analysis_code_as_registered": "no tag",
+  "commit": "5abdb32",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "python": "3.10.11",
+  "official": false
+}

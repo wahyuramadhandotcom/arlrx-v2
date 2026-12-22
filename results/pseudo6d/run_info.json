@@ -1,0 +1,103 @@
+{
+ "note": "PSEUDO-CONFIRMATION DATA built from the development data for step 6d (D27); exploratory, not the confirmation data",
+ "sessions": [
+  {
+   "time": "2026-12-21 17:56:53",
+   "step": "build",
+   "status": 0,
+   "commit": "5abdb32",
+   "codes": {
+    "fit": "fe66a54f2945",
+    "deep": "52fe5f6f83e0",
+    "eval": "1ae2581927c7"
+   },
+   "platform": "Windows-10-10.0.22621-SP0",
+   "python": "3.10.11",
+   "minutes": 1.04
+  },
+  {
+   "time": "2026-12-22 04:00:08",
+   "step": "trees",
+   "status": 2,
+   "commit": "5abdb32",
+   "codes": {
+    "fit": "fe66a54f2945",
+    "deep": "52fe5f6f83e0",
+    "eval": "1ae2581927c7"
+   },
+   "platform": "Windows-10-10.0.22621-SP0",
+   "python": "3.10.11",
+   "minutes": 604.29
+  },
+  {
+   "time": "2026-12-22 06:10:12",
+   "step": "build",
+   "status": 0,
+   "commit": "5abdb32",
+   "codes": {
+    "fit": "fe66a54f2945",
+    "deep": "52fe5f6f83e0",
+    "eval": "1ae2581927c7"
+   },
+   "platform": "Windows-10-10.0.22621-SP0",
+   "python": "3.10.11",
+   "minutes": 0.02
+  },
+  {
+   "time": "2026-12-22 08:55:10",
+   "step": "trees",
+   "status": 0,
+   "commit": "5abdb32",
+   "codes": {
+    "fit": "fe66a54f2945",
+    "deep": "52fe5f6f83e0",
+    "eval": "1ae2581927c7"
+   },
+   "platform": "Windows-10-10.0.22621-SP0",
+   "python": "3.10.11",
+   "minutes": 164.99
+  },
+  {
+   "time": "2026-12-22 08:56:56",
+   "step": "analyse",
+   "status": 0,
+   "commit": "5abdb32",
+   "codes": {
+    "fit": "fe66a54f2945",
+    "deep": "52fe5f6f83e0",
+    "eval": "1ae2581927c7"
+   },
+   "platform": "Windows-10-10.0.22621-SP0",
+   "python": "3.10.11",
+   "minutes": 166.75
+  },
+  {
+   "time": "2026-12-22 08:59:41",
+   "step": "precision",
+   "status": 0,
+   "commit": "5abdb32",
+   "codes": {
+    "fit": "fe66a54f2945",
+    "deep": "52fe5f6f83e0",
+    "eval": "1ae2581927c7"
+   },
+   "platform": "Windows-10-10.0.22621-SP0",
+   "python": "3.10.11",
+   "minutes": 169.49
+  },
+  {
+   "time": "2026-12-22 10:23:18",
+   "step": "rerun-test",
+   "status": 0,
+   "commit": "5abdb32",
+   "codes": {
+    "fit": "fe66a54f2945",
+    "deep": "52fe5f6f83e0",
+    "eval": "1ae2581927c7"
+   },
+   "platform": "Windows-10-10.0.22621-SP0",
+   "python": "3.10.11",
+   "minutes": 253.11
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "pseudo": {
+  "note": "PSEUDO-CONFIRMATION DATA built from the development data for step 6d (D27); exploratory, not the confirmation data",
+  "source": "M5, weekly store x department totals",
+  "cut": "2014-10-20",
+  "weeks": "Thursday to Wednesday",
+  "items": 30490,
+  "deal_fraction": 0.95,
+  "cache_key": "a4f5752bf48dd963"
+ },
+ "audit": {
+  "zero_move_share_train": 0.23704104475759816,
+  "threshold": 0.01,
+  "covariates_same_week": true
+ },
+ "name": "dff",
+ "freq": "W",
+ "split": {
+  "train": [
+   "2011-03-03",
+   "2013-09-05"
+  ],
+  "validation": [
+   "2013-09-12",
+   "2014-03-20"
+  ],
+  "test": [
+   "2014-03-27",
+   "2014-10-09"
+  ]
+ },
+ "selection": {
+  "window_periods": 52,
+  "counts": {
+   "0": {
+    "candidates": 70,
+    "qualified": 70,
+    "selected": 70
+   }
+  }
+ },
+ "series": [
+  "CA_1|FOODS_1",
+  "CA_1|FOODS_2",
+  "CA_1|FOODS_3",
+  "CA_1|HOBBIES_1",
+  "CA_1|HOBBIES_2",
+  "CA_1|HOUSEHOLD_1",
+  "CA_1|HOUSEHOLD_2",
+  "CA_2|FOODS_1",
+  "CA_2|FOODS_2",
+  "CA_2|FOODS_3",
+  "CA_2|HOBBIES_1",
+  "CA_2|HOBBIES_2",
+  "CA_2|HOUSEHOLD_1",
+  "CA_2|HOUSEHOLD_2",
+  "CA_3|FOODS_1",
+  "CA_3|FOODS_2",
+  "CA_3|FOODS_3",
+  "CA_3|HOBBIES_1",
+  "CA_3|HOBBIES_2",
+  "CA_3|HOUSEHOLD_1",
+  "CA_3|HOUSEHOLD_2",
+  "CA_4|FOODS_1",
+  "CA_4|FOODS_2",
+  "CA_4|FOODS_3",
+  "CA_4|HOBBIES_1",
+  "CA_4|HOBBIES_2",
+  "CA_4|HOUSEHOLD_1",
+  "CA_4|HOUSEHOLD_2",
+  "TX_1|FOODS_1",
+  "TX_1|FOODS_2",
+  "TX_1|FOODS_3",
+  "TX_1|HOBBIES_1",
+  "TX_1|HOBBIES_2",
+  "TX_1|HOUSEHOLD_1",
+  "TX_1|HOUSEHOLD_2",
+  "TX_2|FOODS_1",
+  "TX_2|FOODS_2",
+  "TX_2|FOODS_3",
+  "TX_2|HOBBIES_1",
+  "TX_2|HOBBIES_2",
+  "TX_2|HOUSEHOLD_1",
+  "TX_2|HOUSEHOLD_2",
+  "TX_3|FOODS_1",
+  "TX_3|FOODS_2",
+  "TX_3|FOODS_3",
+  "TX_3|HOBBIES_1",
+  "TX_3|HOBBIES_2",
+  "TX_3|HOUSEHOLD_1",
+  "TX_3|HOUSEHOLD_2",
+  "WI_1|FOODS_1",
+  "WI_1|FOODS_2",
+  "WI_1|FOODS_3",
+  "WI_1|HOBBIES_1",
+  "WI_1|HOBBIES_2",
+  "WI_1|HOUSEHOLD_1",
+  "WI_1|HOUSEHOLD_2",
+  "WI_2|FOODS_1",
+  "WI_2|FOODS_2",
+  "WI_2|FOODS_3",
+  "WI_2|HOBBIES_1",
+  "WI_2|HOBBIES_2",
+  "WI_2|HOUSEHOLD_1",
+  "WI_2|HOUSEHOLD_2",
+  "WI_3|FOODS_1",
+  "WI_3|FOODS_2",
+  "WI_3|FOODS_3",
+  "WI_3|HOBBIES_1",
+  "WI_3|HOBBIES_2",
+  "WI_3|HOUSEHOLD_1",
+  "WI_3|HOUSEHOLD_2"
+ ],
+ "covariates": [
+  "Holiday",
+  "DealShare",
+  "PriceIndex"
+ ],
+ "base": [
+  "Store",
+  "Month",
+  "Holiday",
+  "DealShare",
+  "PriceIndex",
+  "Sales_lag1",
+  "Sales_roll4"
+ ],
+ "interact": null,
+ "rows": 13230,
+ "closed_rows": 0,
+ "origins": [
+  13,
+  26
+ ]
+}
