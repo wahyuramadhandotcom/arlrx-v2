@@ -1,9 +1,12 @@
 # Pre-registration v2 (Study 2)
 
-**Status: DRAFT, not registered.** This document becomes the registration when it is frozen
-at the git tag `prereg-v2` of this repository and the tag is archived on Zenodo. Until then the
-confirmation data stay locked by code (`src/arlrx2/guard.py`). After the tag this file is not
-edited; any later change to the study is a deviation and is reported as section 10 prescribes.
+**Status: REGISTERED.** This document is frozen at the git tag `prereg-v2` of this repository
+and archived with the release of that tag on Zenodo. The DOI of the archive is listed in
+`README.md` and in `docs/decision_log.md` (a document cannot hold the DOI of its own archive).
+Registration took place before any confirmation dataset (DFF, IRPD, SPR) was opened; the code
+refuses to read them on a commit that does not contain the tag (`src/arlrx2/guard.py`). This file
+is not edited after registration; any later change to the study is a deviation and is reported
+as section 10 prescribes.
 
 **Working title.** Adaptive first stages for residual hybrid demand forecasting: evidence
 from new pharmaceutical and retail data.
@@ -27,7 +30,7 @@ confirmation runs is fixed by three hashes, recorded by every job and every anal
 template for secondary data analysis of van den Akker et al. (2021), Meta-Psychology 5,
 doi:10.15626/MP.2020.2625, in particular what the authors knew about the data before
 registering (section 2). Every decision since 14 December 2026 is in `docs/decision_log.md`
-(D1 to D27a at the time of writing), with its date, its basis and the data seen at that time.
+(D1 to D29b at the time of writing), with its date, its basis and the data seen at that time.
 
 ---
 
@@ -130,9 +133,10 @@ chosen (D9). Those figures describe other models on 250 SPR products and were no
 design; no SPR value beyond the README example was seen. Chronos-3 training sources were checked (D21; table
 in section 5).
 
-**Review of this draft.** An external pre-submission review of the draft, obtained by the first
-author on 22 December 2026, led to the complementary metrics of section 8 and to the
-explanations in sections 1, 4 and 7 (D29). It changed no hypothesis, bound, test or rule.
+**Review of this draft.** A review of the draft, assessed by the first author on 22 December
+2026, led to the complementary metrics of section 8, the note on anonymised
+copies in section 11 and the explanations in sections 1, 4 and 7 (D29, D29c). It changed no
+hypothesis, bound, test or rule.
 
 ## 3. Data
 
@@ -188,8 +192,10 @@ Full rules: `docs/stage4_confirmation_data.md` and `src/arlrx2/confirmdata.py` (
 - One-step-ahead forecasts (horizon 1), rolled over the test block with inputs up to t - 1.
   This matches daily or weekly replenishment with a short review period. Longer horizons and
   probabilistic forecasts (quantiles) are not analysed; this is a limitation of the study.
-- Every model is fitted on the log1p scale and its forecast is returned with expm1, without a
-  bias correction (no smearing), for all models alike, as in Stage 3. On the original scale such
+- Every model works on the log1p scale (the trained models are fitted on it, Chronos-3-mini
+  receives its context on it, ETS and seasonal naive are computed on it) and its forecast is
+  returned with expm1, without a bias correction (no smearing), for all models alike, as in
+  Stage 3. On the original scale such
   a forecast lies nearer the conditional median than the conditional mean, which RMSE would
   reward, so absolute RMSE levels are not the lowest attainable; the comparisons are like for
   like. No correction is added after the tag.
@@ -310,8 +316,9 @@ no multiplicity correction, no confirmatory claim):
   which is dominated by high-volume series, next to the equal-weight statistic of the tests.
 - **Complementary metrics** (D29): every comparison above also by mean absolute error, as the
   geometric mean of the series MAE ratios (equal to the ratio of the geometric means of the
-  series MASE, since the scale of a series cancels) with its interval, and as the ratio of panel
-  MAE; and the bias of every forecast, as mean error (forecast minus outcome) and relative bias
+  series MASE, since the scale of a series cancels; a series with zero error under one forecast
+  is left out on both sides and counted, as in section 6) with its interval, and as the ratio of
+  panel MAE; and the bias of every forecast, as mean error (forecast minus outcome) and relative bias
   (sum of forecast minus outcome over the sum of outcomes). Same outcome rules as the tests.
 - **Computing time:** the fitting time of every job, from the run logs (minutes per model, dataset
   and split, on the reference machine).
@@ -368,5 +375,6 @@ Closed: confirmation data chosen and pinned (D2, D2a); authors and order (D20, D
 on Chronos, weekly data, the stress test and the SPR origin (D21); builders (D24, D25a); runner
 (D25, D25a); analysis and decision rules (D26, D26b, D26a); pseudo-split of the whole chain on
 development data (D27, D27a); confirmation by the co-authors that the data were new to them,
-literature read, and the rule for a dataset that cannot be used (D28). Before the tag: review
-of this document by the first author.
+literature read, and the rule for a dataset that cannot be used (D28); complementary metrics,
+text clarifications and all code checks at commit d1cc993 on the reference machine (D29, D29a,
+D29b, D29c). The first author reviewed and approved this document on 22 December 2026 (D30).
