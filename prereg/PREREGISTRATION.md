@@ -330,10 +330,10 @@ Anything else, including any analysis suggested by the results, is labelled expl
 - Every job records its code hash, commit and environment, is written once, and is listed with
   its SHA-256 in `jobs_manifest.csv`; `decision.json` records whether the evaluation code is
   still that of the tag.
-- Code checks passed on the reference machine before registration: builders 16 of 16 (D25a),
-  tree runner 9 of 9 and deep learning 37 of 37 including Chronos with its weights (D25a),
-  the complete chain on the pseudo-split, 9 of 9 checks and all 249 jobs (D27a), and the
-  analysis with the complementary metrics of D29, 16 of 16 (D29a).
+- Code checks passed on the reference machine before registration, all at the code of commit
+  d1cc993: builders 16 of 16, tree runner 9 of 9, deep learning 37 of 37 including Chronos with
+  its weights (D29b), and the analysis with the complementary metrics of D29, 16 of 16 (D29a).
+  The complete chain ran on the pseudo-split with 9 of 9 checks and all 249 jobs (D27a).
 - Expected compute: tree jobs about 12 to 15 h (12.8 h for the pseudo-split, D27a); deep
   learning about 25 to 30 h (D25).
 - **Re-run** (optional, D23): a co-author may repeat the run on his own computer from the tag
